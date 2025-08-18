@@ -121,7 +121,7 @@ graph TD
 #### **macOS/Linux**
 ```bash
 # One-line install
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup.sh | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup.sh | sed 's/\r$//' | bash
 ```
 
 </td>
@@ -552,3 +552,4 @@ your-novel-project/
 **Transform your AI into the writing partner you've always wanted**
 
 </div>
+
