@@ -3,7 +3,7 @@
 <div align="center">
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL-lightgrey.svg)
 ![AI Tools](https://img.shields.io/badge/AI%20Tools-Claude%20Code%20%7C%20Cursor-green.svg)
 ![Version](https://img.shields.io/badge/version-1.0.0-orange.svg)
 
@@ -116,16 +116,16 @@ graph TD
 
 <table>
 <tr>
-<td width="50%">
+<td width="33%">
 
 #### **macOS/Linux**
 ```bash
 # One-line install
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup.sh | sed 's/\r$//' | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup.sh | bash
 ```
 
 </td>
-<td width="50%">
+<td width="33%">
 
 #### **Windows**
 ```powershell
@@ -139,6 +139,23 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/
 curl -o setup.bat https://raw.githubusercontent.com/forsonny/book-os/main/setup.bat
 setup.bat
 ```
+
+</td>
+<td width="33%">
+
+#### **WSL (Windows Subsystem for Linux)**
+```bash
+# WSL-optimized install
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-wsl.sh | bash
+```
+
+> **🐧 WSL Features:**
+> - Enhanced path handling
+> - Environment variable setup
+> - File permission optimization
+> - WSL-specific troubleshooting
+
+[**📖 WSL Guide**](book-os/README_WSL.md)
 
 </td>
 </tr>
@@ -155,21 +172,30 @@ setup.bat
 
 <table>
 <tr>
-<td width="50%">
+<td width="33%">
 
 **macOS/Linux:**
 ```bash
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.sh | sed 's/\r$//' | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.sh | bash
 ```
 
 </td>
-<td width="50%">
+<td width="33%">
 
 **Windows:**
 ```powershell
 # PowerShell
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.ps1" -OutFile "setup-claude-code.ps1"
 .\setup-claude-code.ps1
+```
+
+</td>
+<td width="33%">
+
+**WSL:**
+```bash
+# WSL-optimized
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code-wsl.sh | bash
 ```
 
 </td>
@@ -193,7 +219,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/
 
 **macOS/Linux:**
 ```bash
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.sh | sed 's/\r$//' | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.sh | bash
 ```
 
 </td>
@@ -482,6 +508,17 @@ AI reads your tasks and picks up exactly where you stopped.
 | **Plot off track** | Clarify goals in story outline | `manuscripts/story-outline.md` |
 | **Scenes wrong length** | Adjust structure guidelines | `standards/writing-style.md` |
 
+### WSL-Specific Issues
+
+| Problem | Quick Fix | Details |
+|---------|-----------|---------|
+| **"Novel-OS files aren't accessible"** | `source ~/.bashrc` | [WSL Troubleshooting Guide](book-os/WSL_TROUBLESHOOTING.md) |
+| **Commands not working** | Use WSL installers | `curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-wsl.sh \| bash` |
+| **Path resolution errors** | Verify: `echo $HOME` | Should show `/c/Users/YourName` or `/home/YourName` |
+| **Permission issues** | Fix: `chmod -R 755 ~/.novel-os ~/.claude` | [Complete WSL Guide](book-os/README_WSL.md) |
+
+**WSL Verification:** `curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/verify-wsl-installation.sh | bash`
+
 > **Need more help?** Check the verification script or review installation steps above.
 
 ## What Gets Installed
@@ -552,6 +589,3 @@ your-novel-project/
 **Transform your AI into the writing partner you've always wanted**
 
 </div>
-
-
-

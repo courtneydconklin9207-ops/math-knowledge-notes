@@ -3,7 +3,47 @@
 # Novel-OS Setup Script
 # This script installs Novel-OS files to your system
 
-# Check for Windows environment
+# Function to detect WSL environment
+detect_wsl() {
+    if [[ -f /proc/version ]] && grep -q Microsoft /proc/version; then
+        return 0  # WSL detected
+    elif [[ -f /proc/version ]] && grep -q microsoft /proc/version; then
+        return 0  # WSL2 detected
+    elif [[ -n "$WSL_DISTRO_NAME" ]]; then
+        return 0  # WSL environment variable detected
+    elif [[ "$OSTYPE" == "linux-gnu"* ]] && [[ "$(uname -r)" == *Microsoft* ]]; then
+        return 0  # WSL kernel detected
+    fi
+    return 1  # Not WSL
+}
+
+# Check for WSL environment first
+if detect_wsl; then
+    echo "🐧 WSL (Windows Subsystem for Linux) detected!"
+    echo ""
+    echo "For WSL users, we recommend using the WSL-optimized installer:"
+    echo "  curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-wsl.sh | bash"
+    echo ""
+    echo "The WSL installer provides:"
+    echo "  ✓ WSL-specific path handling and environment setup"
+    echo "  ✓ Proper file permissions for WSL"
+    echo "  ✓ Environment variables optimized for WSL"
+    echo "  ✓ Enhanced error handling for WSL file systems"
+    echo ""
+    echo "You can also continue with this installer, but the WSL-specific version is recommended."
+    echo ""
+    read -p "Continue with standard installer? (y/N): " -n 1 -r
+    echo
+    if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+        echo "Please use the WSL installer for the best experience:"
+        echo "  curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-wsl.sh | bash"
+        exit 0
+    fi
+    echo "Continuing with standard installer..."
+    echo ""
+fi
+
+# Check for Windows environment (not WSL)
 if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" || "$OS" == "Windows_NT" ]]; then
     echo "⚠️  Windows detected!"
     echo ""
