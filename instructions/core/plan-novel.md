@@ -6,9 +6,19 @@ version: 1.0
 encoding: UTF-8
 ---
 
-Any file references beginning with `~` refer to path under the current user's profile. You'll need to replace the `~` with the user's path. Before using any path with `~` in this document, first determine the correct user profile path by running:
-- **Windows**: `Bash(echo $USERPROFILE)`
-- **macOS/Linux**: `echo $HOME`
+## Path Resolution Instructions
+
+**CRITICAL**: Before executing any steps in this workflow:
+
+1. **Determine the user profile path**:
+   - Windows: Run `Bash(echo $USERPROFILE)` to get the path (e.g., `C:\Users\Sonny`)
+   - macOS/Linux: Run `Bash(echo $HOME)` to get the path (e.g., `/home/username`)
+
+2. **Replace all `~` references** in this document with the actual user profile path:
+   - `~/.novel-os/` becomes `C:\Users\Sonny\.novel-os\` (Windows)
+   - `~/.novel-os/` becomes `/home/username/.novel-os/` (Unix)
+
+3. **Use absolute paths** for all file operations
 
 # Novel Planning Rules
 
@@ -20,7 +30,62 @@ Generate novel documentation for new projects: premise, writing-style, writing-p
   EXECUTE: @~/.novel-os/instructions/meta/pre-flight.md
 </pre_flight_check>
 
+<setup_detection>
+### Setup Verification
+
+Before proceeding with novel planning:
+
+1. **Global Novel-OS Check**: Verify that `~/.novel-os/instructions/` and `~/.novel-os/standards/` directories exist
+2. **Project State Assessment**: Check if `.novel-os/novel/` already exists in current directory
+3. **Action Decision**:
+   - If global Novel-OS missing: Direct user to install Novel-OS first
+   - If project setup exists: Offer to update/overwrite or skip
+   - If fresh project: Proceed with creation
+
+**IMPORTANT**: This command should execute even if `.novel-os/novel/` doesn't exist - its purpose is to create the project-specific Novel-OS structure.
+
+</setup_detection>
+
 <process_flow>
+
+<step number="0" subagent="context-researcher" name="verify_setup">
+
+### Step 0: Verify Setup Requirements
+
+Use the context-researcher subagent to verify system setup requirements and provide clear guidance.
+
+<verification_tasks>
+1. **Check Global Installation**: Verify `~/.novel-os/instructions/` and `~/.novel-os/standards/` exist
+2. **Check Project State**: Look for existing `.novel-os/novel/` directory in current working directory  
+3. **Report Status**: Provide clear status of both global and project setup
+</verification_tasks>
+
+<error_conditions>
+  <global_missing>
+    Novel-OS base installation not found at `~/.novel-os/`.
+    
+    Please install Novel-OS first:
+    1. Run the setup script: `./setup.ps1` (Windows) or `./setup.sh` (Unix)
+    2. Or follow manual installation in the Novel-OS README
+    3. Then run `/plan-novel` again
+  </global_missing>
+  
+  <project_exists>
+    Novel-OS project setup already exists at `.novel-os/novel/`.
+    
+    Would you like to:
+    1. **Update existing** - Merge new information with existing files
+    2. **Overwrite all** - Replace all files with fresh setup  
+    3. **Skip setup** - Continue with existing configuration
+  </project_exists>
+</error_conditions>
+
+<success_condition>
+  If global Novel-OS is present, proceed to Step 1 regardless of whether project setup exists.
+  The workflow will handle both fresh projects and existing ones appropriately.
+</success_condition>
+
+</step>
 
 <step number="1" subagent="context-researcher" name="gather_user_input">
 
@@ -388,6 +453,8 @@ Use the manuscript-creator subagent to create the file: .novel-os/novel/decision
 
 <final_checklist>
   <verify>
+    - [ ] Global Novel-OS installation verified
+    - [ ] Project setup status assessed
     - [ ] All 5 files created in .novel-os/novel/
     - [ ] User inputs incorporated throughout
     - [ ] Missing writing style items requested
@@ -396,9 +463,48 @@ Use the manuscript-creator subagent to create the file: .novel-os/novel/decision
 </final_checklist>
 
 <execution_order>
+  0. Verify Novel-OS setup requirements
   1. Gather and validate all inputs
   2. Create directory structure
   3. Generate each file sequentially
   4. Request any missing information
   5. Validate complete documentation set
 </execution_order>
+
+## Completion Message Template
+
+After successfully completing all steps, present the following success message to the user:
+
+<completion_message>
+## Novel-OS Installation Complete ✅
+
+Your novel project *[NOVEL_TITLE]* is now fully planned and documented! Here's what's been created:
+
+### 📁 Project Structure
+```
+[PROJECT_DIRECTORY]
+└── .novel-os/
+    └── novel/
+        ├── premise.md          # Complete novel vision and purpose
+        ├── premise-lite.md     # AI-optimized premise summary
+        ├── writing-style.md    # Your specific writing approach
+        ├── writing-plan.md     # [PHASE_COUNT]-phase development roadmap
+        └── decisions.md        # Creative decision log (DEC-001)
+```
+
+### 📖 Key Documentation Created
+- **Premise**: Comprehensive logline, audience analysis, genre positioning, themes, and hooks
+- **Writing Style**: [POV_STYLE], [TENSE_STYLE], [TONE_DESCRIPTION]
+- **Writing Plan**: [TIMELINE_DESCRIPTION] with [MILESTONE_COUNT] specific milestones across [PHASE_COUNT] phases
+- **Decision Log**: Initial creative decisions with rationale and alternatives considered
+
+### 🎯 Next Steps
+Your Novel-OS environment is ready for:
+- **Creating detailed chapter outlines** with `/create-outline`
+- **Beginning actual scene writing** with `/write-scenes`
+- **Tracking progress** through the documented milestones
+- **Analyzing your manuscript** with `/analyze-manuscript`
+- **Making future creative decisions** with proper documentation
+
+The foundation for *[NOVEL_TITLE]* is now established with professional-grade planning documentation that will guide your writing process from first draft to publication.
+</completion_message>
