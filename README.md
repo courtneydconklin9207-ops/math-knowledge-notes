@@ -583,6 +583,16 @@ your-novel-project/
 
 ---
 
+## Support Novel-OS
+
+If you find Novel-OS helpful for your writing journey, consider supporting the project:
+
+[![ko-fi](assets/support_me_on_kofi_badge_blue.webp)](https://ko-fi.com/A0A11JWH8S)
+
+Your support helps maintain and improve Novel-OS for the writing community!
+
+---
+
 <sub>**Novel-OS** is adapted from Agent-OS by Brian Casel at Builder Methods</sub><br>
 <sub>Specifically designed for fiction writers who want AI assistance with creative control</sub>
 
