@@ -6,9 +6,19 @@ version: 1.0
 encoding: UTF-8
 ---
 
-Any file references beginning with `~` refer to path under the current user's profile. You'll need to replace the `~` with the user's path. Before using any path with `~` in this document, first determine the correct user profile path by running:
-- **Windows**: `Bash(echo $USERPROFILE)`
-- **macOS/Linux**: `echo $HOME`
+## Path Resolution Instructions
+
+**CRITICAL**: Before executing any steps in this workflow:
+
+1. **Determine the user profile path**:
+   - Windows: Run `Bash(echo $USERPROFILE)` to get the path (e.g., `C:\Users\Sonny`)
+   - macOS/Linux: Run `Bash(echo $HOME)` to get the path (e.g., `/home/username`)
+
+2. **Replace all `~` references** in this document with the actual user profile path:
+   - `~/.novel-os/` becomes `C:\Users\Sonny\.novel-os\` (Windows)
+   - `~/.novel-os/` becomes `/home/username/.novel-os/` (Unix)
+
+3. **Use absolute paths** for all file operations
 
 # Scene Writing Rules
 
