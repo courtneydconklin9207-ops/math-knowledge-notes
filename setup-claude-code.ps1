@@ -41,6 +41,7 @@ $BaseUrl = "https://raw.githubusercontent.com/forsonny/book-os/main"
 $NovelOSPath = Join-Path $env:USERPROFILE ".novel-os"
 $ClaudeCommandsPath = Join-Path $env:USERPROFILE ".claude\commands"
 $ClaudeAgentsPath = Join-Path $env:USERPROFILE ".claude\agents"
+$ClaudeOutputStylesPath = Join-Path $env:USERPROFILE ".claude\output-styles"
 $ClaudeConfigPath = Join-Path $env:USERPROFILE ".claude\CLAUDE.md"
 
 # Enhanced logging function
@@ -68,7 +69,7 @@ function Write-StepLog {
 }
 
 # Progress tracking
-$script:totalSteps = 14
+$script:totalSteps = 15
 $script:currentStep = 0
 
 function Update-Progress {
@@ -201,6 +202,7 @@ function Test-ClaudeInstallation {
     
     $commands = @("plan-novel", "create-outline", "write-scenes", "analyze-manuscript")
     $agents = @("prose-reviewer", "context-researcher", "writing-workflow", "manuscript-creator", "date-checker", "continuity-checker")
+    $outputStyles = @("novel-os-assistant")
     
     $missingFiles = @()
     
@@ -239,6 +241,14 @@ function Test-ClaudeInstallation {
         $path = Join-Path $ClaudeAgentsPath "$agent.md"
         if (-not (Test-Path $path)) {
             $missingFiles += "agents\$agent.md"
+        }
+    }
+    
+    # Check output styles
+    foreach ($style in $outputStyles) {
+        $path = Join-Path $ClaudeOutputStylesPath "$style.md"
+        if (-not (Test-Path $path)) {
+            $missingFiles += "output-styles\$style.md"
         }
     }
     
@@ -291,6 +301,10 @@ try {
     if (-not (Test-Path $ClaudeAgentsPath)) {
         New-Item -Path $ClaudeAgentsPath -ItemType Directory -Force | Out-Null
     }
+    
+    if (-not (Test-Path $ClaudeOutputStylesPath)) {
+        New-Item -Path $ClaudeOutputStylesPath -ItemType Directory -Force | Out-Null
+    }
 
     # Configure CLAUDE.md for Novel-OS
     Update-Progress "Configuring Claude Code"
@@ -317,6 +331,13 @@ try {
         $outputPath = Join-Path $ClaudeAgentsPath "$agent.md"
         Install-ClaudeFile "claude-code/agents/$agent.md" $outputPath "agent file" | Out-Null
     }
+
+    # Install Novel-OS output style
+    Write-Host ""
+    Write-StepLog "Installing Novel-OS output style..." -Level "Info"
+    Update-Progress "Installing novel-os-assistant.md"
+    $outputStylePath = Join-Path $ClaudeOutputStylesPath "novel-os-assistant.md"
+    Install-ClaudeFile "claude-code/output-styles/novel-os-assistant.md" $outputStylePath "output style" | Out-Null
     
     # Verification
     if ($Verify) {
@@ -336,8 +357,12 @@ try {
     Write-StepLog "   $ClaudeConfigPath    - Claude Code configuration (Novel-OS + Agent-OS)" -Level "Info"
     Write-StepLog "   $ClaudeCommandsPath        - Claude Code novel writing commands" -Level "Info"
     Write-StepLog "   $ClaudeAgentsPath          - Claude Code specialized writing subagents" -Level "Info"
+    Write-StepLog "   $ClaudeOutputStylesPath     - Claude Code Novel-OS output style" -Level "Info"
     Write-Host ""
     Write-StepLog "Next steps:" -Level "Info"
+    Write-Host ""
+    Write-StepLog "For the best Novel-OS experience, switch to the writing-optimized output style:" -Level "Info"
+    Write-StepLog "  /output-style novel-os-assistant" -Level "Success"
     Write-Host ""
     Write-StepLog "Start a new novel project with:" -Level "Info"
     Write-StepLog "  /plan-novel" -Level "Success"

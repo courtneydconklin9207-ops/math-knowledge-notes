@@ -111,6 +111,7 @@ configure_claude_md() {
 echo "[INFO] Creating directories..."
 mkdir -p "$HOME/.claude/commands"
 mkdir -p "$HOME/.claude/agents"
+mkdir -p "$HOME/.claude/output-styles"
 
 # Configure CLAUDE.md for Novel-OS
 configure_claude_md
@@ -144,6 +145,17 @@ for agent in "${agents[@]}"; do
         echo "  [OK] ~/.claude/agents/${agent}.md"
     fi
 done
+
+# Install Novel-OS output style
+echo ""
+echo "[INFO] Installing Novel-OS output style to ~/.claude/output-styles/"
+
+if [ -f "$HOME/.claude/output-styles/novel-os-assistant.md" ]; then
+    echo "  [WARN] ~/.claude/output-styles/novel-os-assistant.md already exists - skipping"
+else
+    curl -s -o "$HOME/.claude/output-styles/novel-os-assistant.md" "${BASE_URL}/claude-code/output-styles/novel-os-assistant.md"
+    echo "  [OK] ~/.claude/output-styles/novel-os-assistant.md"
+fi
 
 # Function to verify installation
 verify_installation() {
@@ -199,6 +211,14 @@ verify_installation() {
         fi
     done
     
+    # Check output style files
+    local output_styles=("novel-os-assistant")
+    for style in "${output_styles[@]}"; do
+        if [ ! -f "$HOME/.claude/output-styles/${style}.md" ]; then
+            missing_files+=("output-styles/${style}.md")
+        fi
+    done
+    
     if [ ${#missing_files[@]} -eq 0 ]; then
         echo "  [OK] All Claude Code files verified successfully!"
         return 0
@@ -221,8 +241,12 @@ echo "[INFO] Files installed to:"
 echo "   ~/.claude/CLAUDE.md        - Claude Code configuration (Novel-OS + Agent-OS)"
 echo "   ~/.claude/commands/        - Claude Code novel writing commands"
 echo "   ~/.claude/agents/          - Claude Code specialized writing subagents"
+echo "   ~/.claude/output-styles/   - Claude Code Novel-OS output style"
 echo ""
 echo "Next steps:"
+echo ""
+echo "For the best Novel-OS experience, switch to the writing-optimized output style:"
+echo "  /output-style novel-os-assistant"
 echo ""
 echo "Start a new novel project with:"
 echo "  /plan-novel"

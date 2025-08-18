@@ -34,6 +34,7 @@ REM Create directories
 echo [INFO] Creating directories...
 if not exist "%USERPROFILE%\.claude\commands" mkdir "%USERPROFILE%\.claude\commands"
 if not exist "%USERPROFILE%\.claude\agents" mkdir "%USERPROFILE%\.claude\agents"
+if not exist "%USERPROFILE%\.claude\output-styles" mkdir "%USERPROFILE%\.claude\output-styles"
 
 REM Function to detect Agent-OS installation
 :detect_agent_os
@@ -135,6 +136,17 @@ for %%a in (%agents%) do (
     )
 )
 
+REM Install Novel-OS output style
+echo.
+echo [INFO] Installing Novel-OS output style to %USERPROFILE%\.claude\output-styles\
+
+if exist "%USERPROFILE%\.claude\output-styles\novel-os-assistant.md" (
+    echo   [WARN]  %USERPROFILE%\.claude\output-styles\novel-os-assistant.md already exists - skipping
+) else (
+    curl -s -o "%USERPROFILE%\.claude\output-styles\novel-os-assistant.md" "%BASE_URL%/claude-code/output-styles/novel-os-assistant.md"
+    echo   [OK] %USERPROFILE%\.claude\output-styles\novel-os-assistant.md
+)
+
 REM Function to verify installation
 :verify_installation
 echo.
@@ -206,6 +218,15 @@ for %%a in (%agents%) do (
     )
 )
 
+REM Check output style files
+set output_styles=novel-os-assistant
+for %%s in (%output_styles%) do (
+    if not exist "%USERPROFILE%\.claude\output-styles\%%s.md" (
+        echo   [WARN] Missing: output-styles\%%s.md
+        set /a MISSING_FILES+=1
+    )
+)
+
 if !MISSING_FILES! == 0 (
     echo   [OK] All Claude Code files verified successfully!
 ) else (
@@ -224,8 +245,12 @@ echo [INFO] Files installed to:
 echo    %USERPROFILE%\.claude\CLAUDE.md        - Claude Code configuration (Novel-OS + Agent-OS)
 echo    %USERPROFILE%\.claude\commands\        - Claude Code novel writing commands
 echo    %USERPROFILE%\.claude\agents\          - Claude Code specialized writing subagents
+echo    %USERPROFILE%\.claude\output-styles\   - Claude Code Novel-OS output style
 echo.
 echo Next steps:
+echo.
+echo For the best Novel-OS experience, switch to the writing-optimized output style:
+echo   /output-style novel-os-assistant
 echo.
 echo Start a new novel project with:
 echo   /plan-novel

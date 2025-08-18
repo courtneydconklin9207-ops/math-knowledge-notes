@@ -178,6 +178,8 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/
 
 **Enables commands:** `/plan-novel` • `/create-outline` • `/write-scenes` • `/analyze-manuscript`
 
+**Installs output style:** `novel-os-assistant` - Optimizes Claude Code for novel writing workflows
+
 </details>
 
 <details>
@@ -246,7 +248,17 @@ verify-installation.bat
 
 ## Getting Started with Novel-OS
 
-### **1. Customize Your Writing Standards**
+### **1. Activate Novel-OS Assistant Mode (Claude Code)**
+
+For the best Novel-OS experience in Claude Code, switch to the specialized writing output style:
+
+```plaintext
+/output-style novel-os-assistant
+```
+
+This transforms Claude Code into a creative writing specialist optimized for Novel-OS workflows.
+
+### **2. Customize Your Writing Standards**
 > **Pro tip:** The more specific your standards, the more consistent your AI assistance!
 
 <table>
@@ -270,7 +282,7 @@ verify-installation.bat
 </tr>
 </table>
 
-### **2. Start a New Novel**
+### **3. Start a New Novel**
 
 <div align="center">
 
@@ -300,7 +312,7 @@ Writing style: Third person limited, lyrical prose, present tense
 
 </details>
 
-### **3. Add Novel-OS to Existing Work**
+### **4. Add Novel-OS to Existing Work**
 
 <div align="center">
 
@@ -325,7 +337,7 @@ I have 3 completed chapters and detailed character notes.
 
 </details>
 
-### **4. Create Detailed Outlines**
+### **5. Create Detailed Outlines**
 
 <div align="center">
 
@@ -350,7 +362,7 @@ Focus on the detective's investigation of a speakeasy murder.
 
 </details>
 
-### **5. Write Compelling Scenes**
+### **6. Write Compelling Scenes**
 
 <div align="center">
 
@@ -530,7 +542,7 @@ your-novel-project/
 
 ## Ready to Write Your Novel?
 
-### [Install Novel-OS](#installation) • [Set Your Standards](#1-customize-your-writing-standards) • [Start Writing](#2-start-a-new-novel)
+### [Install Novel-OS](#installation) • [Activate Assistant Mode](#1-activate-novel-os-assistant-mode-claude-code) • [Start Writing](#3-start-a-new-novel)
 
 ---
 
