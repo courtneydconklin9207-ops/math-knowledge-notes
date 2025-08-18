@@ -16,7 +16,7 @@ if [ ! -d "$HOME/.novel-os/instructions" ] || [ ! -d "$HOME/.novel-os/standards"
     echo "Please install the Novel-OS base installation first:"
     echo ""
     echo "Option 1 - Automatic installation:"
-    echo "  curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/Novel-OS/setup.sh | bash"
+    echo "  curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup.sh | bash"
     echo ""
     echo "Option 2 - Manual installation:"
     echo "  Follow instructions in the Novel-OS README"
@@ -29,7 +29,7 @@ echo "📁 Creating .cursor/rules directory..."
 mkdir -p .cursor/rules
 
 # Base URL for raw GitHub content
-BASE_URL="https://raw.githubusercontent.com/forsonny/book-os/main/Novel-OS"
+BASE_URL="https://raw.githubusercontent.com/forsonny/book-os/main/"
 
 echo ""
 echo "📥 Downloading and setting up Cursor command files..."
