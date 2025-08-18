@@ -45,4 +45,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **AI-Assisted Quality Review**: Automated prose review and style consistency checking
 
 [1.0.0]: https://github.com/forsonny/book-os/releases/tag/novel-os-v1.0.0
-

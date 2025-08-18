@@ -41,6 +41,7 @@ $BaseUrl = "https://raw.githubusercontent.com/forsonny/book-os/main"
 $NovelOSPath = Join-Path $env:USERPROFILE ".novel-os"
 $ClaudeCommandsPath = Join-Path $env:USERPROFILE ".claude\commands"
 $ClaudeAgentsPath = Join-Path $env:USERPROFILE ".claude\agents"
+$ClaudeConfigPath = Join-Path $env:USERPROFILE ".claude\CLAUDE.md"
 
 # Enhanced logging function
 function Write-StepLog {
@@ -67,7 +68,7 @@ function Write-StepLog {
 }
 
 # Progress tracking
-$script:totalSteps = 12
+$script:totalSteps = 14
 $script:currentStep = 0
 
 function Update-Progress {
@@ -98,6 +99,76 @@ function Download-FileWithRetry {
             Write-StepLog "Download attempt $attempt failed, retrying..." -Level "Warning"
             Start-Sleep -Seconds 2
         }
+    }
+}
+
+# Agent-OS detection function
+function Test-AgentOSInstalled {
+    $AgentOSPath = Join-Path $env:USERPROFILE ".agent-os"
+    $AgentOSCommandsPath = Join-Path $env:USERPROFILE ".agent-os\commands"
+    $AgentOSInstructionsPath = Join-Path $env:USERPROFILE ".agent-os\instructions\core"
+    
+    # Check if Agent-OS directories exist
+    if ((Test-Path $AgentOSPath) -and (Test-Path $AgentOSCommandsPath) -and (Test-Path $AgentOSInstructionsPath)) {
+        # Check for key Agent-OS files
+        $agentOSCommands = @("plan-product.md", "create-spec.md", "execute-tasks.md", "analyze-product.md")
+        $foundCommands = 0
+        
+        foreach ($cmd in $agentOSCommands) {
+            if (Test-Path (Join-Path $AgentOSCommandsPath $cmd)) {
+                $foundCommands++
+            }
+        }
+        
+        # Consider Agent-OS installed if at least 2 core commands are found
+        return ($foundCommands -ge 2)
+    }
+    
+    return $false
+}
+
+# CLAUDE.md configuration function
+function Install-ClaudeConfig {
+    Write-StepLog "Configuring Claude Code for Novel-OS..." -Level "Info"
+    
+    # Check if CLAUDE.md already exists
+    if (Test-Path $ClaudeConfigPath) {
+        # Backup existing file
+        $backupPath = "$ClaudeConfigPath.backup-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+        Copy-Item $ClaudeConfigPath $backupPath -Force
+        Write-StepLog "Backed up existing CLAUDE.md to $(Split-Path $backupPath -Leaf)" -Level "Warning"
+        
+        # Check if it already contains Novel-OS configuration
+        $existingContent = Get-Content $ClaudeConfigPath -Raw
+        if ($existingContent -match "Novel-OS.*Creative Writing" -and $existingContent -match "/plan-novel.*novel planning") {
+            Write-StepLog "CLAUDE.md already contains Novel-OS configuration - skipping" -Level "Success"
+            return $true
+        }
+    }
+    
+    # Detect if Agent-OS is installed
+    $hasAgentOS = Test-AgentOSInstalled
+    
+    if ($hasAgentOS) {
+        Write-StepLog "Agent-OS detected - using combined Novel-OS + Agent-OS template" -Level "Info"
+        $templateUrl = "$BaseUrl/claude-code/CLAUDE.md.template"
+    } else {
+        Write-StepLog "No Agent-OS found - using Novel-OS-only template" -Level "Info"
+        $templateUrl = "$BaseUrl/claude-code/CLAUDE-novel-only.md.template"
+    }
+    
+    try {
+        if (Download-FileWithRetry -Url $templateUrl -OutputPath $ClaudeConfigPath) {
+            Write-StepLog "CLAUDE.md configured successfully" -Level "Success"
+            return $true
+        } else {
+            Write-StepLog "Failed to download CLAUDE.md template" -Level "Error"
+            return $false
+        }
+    }
+    catch {
+        Write-StepLog "Error configuring CLAUDE.md: $($_.Exception.Message)" -Level "Error"
+        return $false
     }
 }
 
@@ -132,6 +203,28 @@ function Test-ClaudeInstallation {
     $agents = @("prose-reviewer", "context-researcher", "writing-workflow", "manuscript-creator", "date-checker", "continuity-checker")
     
     $missingFiles = @()
+    
+    # Check CLAUDE.md configuration
+    if (-not (Test-Path $ClaudeConfigPath)) {
+        $missingFiles += "CLAUDE.md configuration"
+    } else {
+        # Verify it contains Novel-OS configuration
+        $configContent = Get-Content $ClaudeConfigPath -Raw
+        if (-not ($configContent -match "Novel-OS.*Creative Writing" -and $configContent -match "/plan-novel.*novel")) {
+            $missingFiles += "CLAUDE.md (missing Novel-OS configuration)"
+        } else {
+            # Check if Agent-OS is present and verify template type matches
+            $hasAgentOS = Test-AgentOSInstalled
+            $hasAgentOSConfig = $configContent -match "Agent-OS.*Software Development" -and $configContent -match "/create-spec.*feature"
+            
+            if ($hasAgentOS -and -not $hasAgentOSConfig) {
+                Write-StepLog "Agent-OS detected but CLAUDE.md uses Novel-OS-only template" -Level "Warning"
+                Write-StepLog "Consider re-running setup to upgrade to combined template" -Level "Info"
+            } elseif (-not $hasAgentOS -and $hasAgentOSConfig) {
+                Write-StepLog "CLAUDE.md includes Agent-OS configuration but Agent-OS not installed" -Level "Info"
+            }
+        }
+    }
     
     # Check commands
     foreach ($cmd in $commands) {
@@ -199,6 +292,10 @@ try {
         New-Item -Path $ClaudeAgentsPath -ItemType Directory -Force | Out-Null
     }
 
+    # Configure CLAUDE.md for Novel-OS
+    Update-Progress "Configuring Claude Code"
+    Install-ClaudeConfig | Out-Null
+
     # Download command files for Claude Code
     Write-Host ""
     Write-StepLog "Downloading Claude Code command files..." -Level "Info"
@@ -236,6 +333,7 @@ try {
     Write-StepLog "Novel-OS Claude Code installation complete!" -Level "Success"
     Write-Host ""
     Write-StepLog "Files installed to:" -Level "Info"
+    Write-StepLog "   $ClaudeConfigPath    - Claude Code configuration (Novel-OS + Agent-OS)" -Level "Info"
     Write-StepLog "   $ClaudeCommandsPath        - Claude Code novel writing commands" -Level "Info"
     Write-StepLog "   $ClaudeAgentsPath          - Claude Code specialized writing subagents" -Level "Info"
     Write-Host ""

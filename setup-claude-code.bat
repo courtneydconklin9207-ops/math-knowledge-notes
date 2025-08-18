@@ -35,6 +35,74 @@ echo [INFO] Creating directories...
 if not exist "%USERPROFILE%\.claude\commands" mkdir "%USERPROFILE%\.claude\commands"
 if not exist "%USERPROFILE%\.claude\agents" mkdir "%USERPROFILE%\.claude\agents"
 
+REM Function to detect Agent-OS installation
+:detect_agent_os
+set AGENT_OS_PATH=%USERPROFILE%\.agent-os
+set AGENT_OS_COMMANDS=%USERPROFILE%\.agent-os\commands
+set AGENT_OS_INSTRUCTIONS=%USERPROFILE%\.agent-os\instructions\core
+set AGENT_OS_FOUND=0
+
+if exist "%AGENT_OS_PATH%" (
+    if exist "%AGENT_OS_COMMANDS%" (
+        if exist "%AGENT_OS_INSTRUCTIONS%" (
+            REM Check for key Agent-OS files
+            set /a FOUND_COMMANDS=0
+            if exist "%AGENT_OS_COMMANDS%\plan-product.md" set /a FOUND_COMMANDS+=1
+            if exist "%AGENT_OS_COMMANDS%\create-spec.md" set /a FOUND_COMMANDS+=1
+            if exist "%AGENT_OS_COMMANDS%\execute-tasks.md" set /a FOUND_COMMANDS+=1
+            if exist "%AGENT_OS_COMMANDS%\analyze-product.md" set /a FOUND_COMMANDS+=1
+            
+            REM Consider Agent-OS installed if at least 2 core commands are found
+            if !FOUND_COMMANDS! GEQ 2 set AGENT_OS_FOUND=1
+        )
+    )
+)
+goto :eof
+
+REM Configure CLAUDE.md for Novel-OS
+echo.
+echo [INFO] Configuring Claude Code for Novel-OS...
+set CLAUDE_CONFIG=%USERPROFILE%\.claude\CLAUDE.md
+
+REM Check if CLAUDE.md already exists
+if exist "%CLAUDE_CONFIG%" (
+    REM Backup existing file
+    set BACKUP_FILE=%CLAUDE_CONFIG%.backup-%DATE:~10,4%%DATE:~4,2%%DATE:~7,2%-%TIME:~0,2%%TIME:~3,2%%TIME:~6,2%
+    copy "%CLAUDE_CONFIG%" "%BACKUP_FILE%" >nul 2>&1
+    echo   [WARN]  Backed up existing CLAUDE.md to !BACKUP_FILE!
+    
+    REM Check if it already contains Novel-OS configuration
+    findstr /C:"Novel-OS.*Creative Writing" "%CLAUDE_CONFIG%" >nul 2>&1
+    if !ERRORLEVEL! == 0 (
+        findstr /C:"/plan-novel.*novel planning" "%CLAUDE_CONFIG%" >nul 2>&1
+        if !ERRORLEVEL! == 0 (
+            echo   [OK] CLAUDE.md already contains Novel-OS configuration - skipping
+            goto skip_config
+        )
+    )
+)
+
+REM Detect if Agent-OS is installed
+call :detect_agent_os
+
+if !AGENT_OS_FOUND! == 1 (
+    echo   [INFO] Agent-OS detected - using combined Novel-OS + Agent-OS template
+    set TEMPLATE_URL=%BASE_URL%/claude-code/CLAUDE.md.template
+) else (
+    echo   [INFO] No Agent-OS found - using Novel-OS-only template
+    set TEMPLATE_URL=%BASE_URL%/claude-code/CLAUDE-novel-only.md.template
+)
+
+REM Download the appropriate CLAUDE.md template
+curl -s -o "%CLAUDE_CONFIG%" "!TEMPLATE_URL!"
+if !ERRORLEVEL! == 0 (
+    echo   [OK] CLAUDE.md configured successfully
+) else (
+    echo   [WARN] Failed to download CLAUDE.md template
+)
+
+:skip_config
+
 REM Download command files for Claude Code
 echo.
 echo [INFO] Downloading Claude Code command files to %USERPROFILE%\.claude\commands\
@@ -71,6 +139,7 @@ echo.
 echo [OK] Novel-OS Claude Code installation complete!
 echo.
 echo [INFO] Files installed to:
+echo    %USERPROFILE%\.claude\CLAUDE.md        - Claude Code configuration (Novel-OS + Agent-OS)
 echo    %USERPROFILE%\.claude\commands\        - Claude Code novel writing commands
 echo    %USERPROFILE%\.claude\agents\          - Claude Code specialized writing subagents
 echo.
