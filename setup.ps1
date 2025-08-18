@@ -66,10 +66,10 @@ function Write-StepLog {
     }
     
     $icons = @{
-        "Info" = "📁"
-        "Success" = "✓"
-        "Warning" = "⚠️"
-        "Error" = "❌"
+        "Info" = "[INFO]"
+        "Success" = "[OK]"
+        "Warning" = "[WARN]"
+        "Error" = "[ERROR]"
     }
     
     Write-Host "$($icons[$Level]) $Message" -ForegroundColor $colors[$Level]
@@ -163,10 +163,10 @@ function Test-Installation {
     }
     
     if ($missingFiles.Count -eq 0) {
-        Write-StepLog "✅ All files verified successfully!" -Level "Success"
+        Write-StepLog "All files verified successfully!" -Level "Success"
         return $true
     } else {
-        Write-StepLog "❌ Missing files detected:" -Level "Error"
+        Write-StepLog "Missing files detected:" -Level "Error"
         foreach ($file in $missingFiles) {
             Write-StepLog "   Missing: $file" -Level "Error"
         }
@@ -176,7 +176,7 @@ function Test-Installation {
 
 # Main installation process
 try {
-    Write-Host "📚 Novel-OS Setup Script for Windows (PowerShell)" -ForegroundColor Cyan
+    Write-Host "Novel-OS Setup Script for Windows (PowerShell)" -ForegroundColor Cyan
     Write-Host "=================================================" -ForegroundColor Cyan
     Write-Host ""
 
@@ -207,7 +207,7 @@ try {
     
     # Download standards files
     Write-Host ""
-    Write-StepLog "📥 Downloading writing standards files..." -Level "Info"
+    Write-StepLog "Downloading writing standards files..." -Level "Info"
     
     Update-Progress "Downloading writing-style.md"
     Install-NovelOSFile "standards/writing-style.md" "writing style standards" $OverwriteStandards | Out-Null
@@ -217,14 +217,14 @@ try {
     
     # Download writing-style subdirectory files
     Write-Host ""
-    Write-StepLog "📥 Downloading writing style files..." -Level "Info"
+    Write-StepLog "Downloading writing style files..." -Level "Info"
     
     Update-Progress "Downloading description-style.md"
     Install-NovelOSFile "standards/writing-style/description-style.md" "description style guide" $OverwriteStandards | Out-Null
     
     # Download genre guides
     Write-Host ""
-    Write-StepLog "📥 Downloading genre guide files..." -Level "Info"
+    Write-StepLog "Downloading genre guide files..." -Level "Info"
     
     $genreGuides = @("literary-fiction", "mystery-thriller", "fantasy-sci-fi")
     foreach ($genre in $genreGuides) {
@@ -234,8 +234,8 @@ try {
     
     # Download instruction files
     Write-Host ""
-    Write-StepLog "📥 Downloading instruction files..." -Level "Info"
-    Write-StepLog "  📂 Core instructions:" -Level "Info"
+    Write-StepLog "Downloading instruction files..." -Level "Info"
+    Write-StepLog "  Core instructions:" -Level "Info"
     
     $coreInstructions = @("plan-novel", "create-outline", "write-scenes", "write-scene", "analyze-manuscript")
     foreach ($instruction in $coreInstructions) {
@@ -244,7 +244,7 @@ try {
     }
     
     Write-Host ""
-    Write-StepLog "  📂 Meta instructions:" -Level "Info"
+    Write-StepLog "  Meta instructions:" -Level "Info"
     
     Update-Progress "Downloading pre-flight.md"
     Install-NovelOSFile "instructions/meta/pre-flight.md" "pre-flight instructions" $OverwriteInstructions | Out-Null
@@ -261,19 +261,19 @@ try {
     
     # Success message
     Write-Host ""
-    Write-StepLog "✅ Novel-OS base installation complete!" -Level "Success"
+    Write-StepLog "Novel-OS base installation complete!" -Level "Success"
     Write-Host ""
-    Write-StepLog "📍 Files installed to:" -Level "Info"
+    Write-StepLog "Files installed to:" -Level "Info"
     Write-StepLog "   $InstallPath\standards\     - Your writing standards" -Level "Info"
     Write-StepLog "   $InstallPath\instructions\  - Novel-OS instructions" -Level "Info"
     Write-Host ""
     
     # Notes about preservation
     if (-not $OverwriteInstructions -and -not $OverwriteStandards) {
-        Write-StepLog "💡 Note: Existing files were skipped to preserve your customizations" -Level "Info"
+        Write-StepLog "Note: Existing files were skipped to preserve your customizations" -Level "Info"
         Write-StepLog "   Use -OverwriteInstructions or -OverwriteStandards to update specific files" -Level "Info"
     } else {
-        Write-StepLog "💡 Note: Some files were overwritten based on your parameters" -Level "Info"
+        Write-StepLog "Note: Some files were overwritten based on your parameters" -Level "Info"
         if (-not $OverwriteInstructions) {
             Write-StepLog "   Existing instruction files were preserved" -Level "Info"
         }
@@ -297,12 +297,12 @@ try {
     Write-Host ""
     Write-StepLog "   - Using something else? See instructions in the Novel-OS README" -Level "Info"
     Write-Host ""
-    Write-StepLog "Learn more about Novel-OS for AI-assisted novel writing! 📚✨" -Level "Success"
+    Write-StepLog "Learn more about Novel-OS for AI-assisted novel writing!" -Level "Success"
     Write-Host ""
 }
 catch {
     Write-Progress -Activity "Installing Novel-OS" -Completed
-    Write-StepLog "❌ Installation failed: $($_.Exception.Message)" -Level "Error"
+    Write-StepLog "Installation failed: $($_.Exception.Message)" -Level "Error"
     Write-StepLog "Please check your internet connection and try again." -Level "Info"
     exit 1
 }

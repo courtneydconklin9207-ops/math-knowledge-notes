@@ -86,11 +86,11 @@ function Write-CheckLog {
     }
     
     $icons = @{
-        "Info" = "ℹ️"
-        "Success" = "✅"
-        "Warning" = "⚠️"
-        "Error" = "❌"
-        "Header" = "📋"
+        "Info" = "[INFO]"
+        "Success" = "[OK]"
+        "Warning" = "[WARN]"
+        "Error" = "[ERROR]"
+        "Header" = "[CHECK]"
     }
     
     Write-Host "$($icons[$Level]) $Message" -ForegroundColor $colors[$Level]
@@ -165,7 +165,7 @@ function Test-Environment {
     # Check PowerShell version
     $psVersion = $PSVersionTable.PSVersion
     if ($psVersion.Major -ge 5) {
-        Write-CheckLog "PowerShell Version: $psVersion ✓" -Level "Success"
+        Write-CheckLog "PowerShell Version: $psVersion" -Level "Success"
     } else {
         Write-CheckLog "PowerShell Version: $psVersion (Minimum 5.1 recommended)" -Level "Warning"
     }
@@ -173,7 +173,7 @@ function Test-Environment {
     # Check Internet connectivity
     try {
         $null = Invoke-WebRequest -Uri "https://raw.githubusercontent.com" -UseBasicParsing -TimeoutSec 10
-        Write-CheckLog "Internet connectivity ✓" -Level "Success"
+        Write-CheckLog "Internet connectivity" -Level "Success"
     }
     catch {
         Write-CheckLog "Internet connectivity issue detected" -Level "Warning"
@@ -181,7 +181,7 @@ function Test-Environment {
     
     # Check user profile path
     if (Test-Path $env:USERPROFILE) {
-        Write-CheckLog "User profile path: $env:USERPROFILE ✓" -Level "Success"
+        Write-CheckLog "User profile path: $env:USERPROFILE" -Level "Success"
     } else {
         Write-CheckLog "User profile path issue" -Level "Error"
     }
@@ -202,7 +202,7 @@ function Test-BaseInstallation {
         return $issuesFound
     }
     
-    Write-CheckLog "Base directory found: $NovelOSPath ✓" -Level "Success"
+    Write-CheckLog "Base directory found: $NovelOSPath" -Level "Success"
     
     # Check directory structure
     $requiredDirs = @(
@@ -218,7 +218,7 @@ function Test-BaseInstallation {
     foreach ($dirResult in $dirResults) {
         if ($dirResult.Exists) {
             if ($Detailed) {
-                Write-CheckLog "Directory: $($dirResult.Name) ✓" -Level "Success"
+                Write-CheckLog "Directory: $($dirResult.Name)" -Level "Success"
             }
         } else {
             Write-CheckLog "Missing directory: $($dirResult.Name)" -Level "Error"
@@ -248,7 +248,7 @@ function Test-BaseInstallation {
         
         if ($result.Valid) {
             if ($Detailed) {
-                Write-CheckLog "$($file.Name): $($result.Size) bytes ✓" -Level "Success"
+                Write-CheckLog "$($file.Name) - $($result.Size) bytes" -Level "Success"
             }
         } elseif ($result.Exists) {
             Write-CheckLog "$($file.Name): File exists but may be corrupted (Size: $($result.Size) bytes)" -Level "Warning"
@@ -260,9 +260,9 @@ function Test-BaseInstallation {
     }
     
     if ($issuesFound.Count -eq 0) {
-        Write-CheckLog "✅ Base installation verification passed!" -Level "Success"
+        Write-CheckLog "Base installation verification passed!" -Level "Success"
     } else {
-        Write-CheckLog "❌ Base installation has $($issuesFound.Count) issue(s)" -Level "Error"
+        Write-CheckLog "Base installation has $($issuesFound.Count) issue(s)" -Level "Error"
     }
     
     Write-Host ""
@@ -280,14 +280,14 @@ function Test-ClaudeInstallation {
         Write-CheckLog "Claude commands directory not found: $ClaudeCommandsPath" -Level "Error"
         $issuesFound += "Missing Claude commands directory"
     } else {
-        Write-CheckLog "Claude commands directory found ✓" -Level "Success"
+        Write-CheckLog "Claude commands directory found" -Level "Success"
     }
     
     if (-not (Test-Path $ClaudeAgentsPath)) {
         Write-CheckLog "Claude agents directory not found: $ClaudeAgentsPath" -Level "Error"
         $issuesFound += "Missing Claude agents directory"
     } else {
-        Write-CheckLog "Claude agents directory found ✓" -Level "Success"
+        Write-CheckLog "Claude agents directory found" -Level "Success"
     }
     
     # Check command files
@@ -298,13 +298,13 @@ function Test-ClaudeInstallation {
         
         if ($result.Valid) {
             if ($Detailed) {
-                Write-CheckLog "Command $cmd: $($result.Size) bytes ✓" -Level "Success"
+                Write-CheckLog "Command $cmd - $($result.Size) bytes" -Level "Success"
             }
         } elseif ($result.Exists) {
-            Write-CheckLog "Command $cmd: File exists but may be corrupted" -Level "Warning"
+            Write-CheckLog "Command $cmd - File exists but may be corrupted" -Level "Warning"
             $issuesFound += "Potentially corrupted command: $cmd"
         } else {
-            Write-CheckLog "Command $cmd: File missing" -Level "Error"
+            Write-CheckLog "Command $cmd - File missing" -Level "Error"
             $issuesFound += "Missing command: $cmd"
         }
     }
@@ -317,21 +317,21 @@ function Test-ClaudeInstallation {
         
         if ($result.Valid) {
             if ($Detailed) {
-                Write-CheckLog "Agent $agent: $($result.Size) bytes ✓" -Level "Success"
+                Write-CheckLog "Agent $agent - $($result.Size) bytes" -Level "Success"
             }
         } elseif ($result.Exists) {
-            Write-CheckLog "Agent $agent: File exists but may be corrupted" -Level "Warning"
+            Write-CheckLog "Agent $agent - File exists but may be corrupted" -Level "Warning"
             $issuesFound += "Potentially corrupted agent: $agent"
         } else {
-            Write-CheckLog "Agent $agent: File missing" -Level "Error"
+            Write-CheckLog "Agent $agent - File missing" -Level "Error"
             $issuesFound += "Missing agent: $agent"
         }
     }
     
     if ($issuesFound.Count -eq 0) {
-        Write-CheckLog "✅ Claude Code installation verification passed!" -Level "Success"
+        Write-CheckLog "Claude Code installation verification passed!" -Level "Success"
     } else {
-        Write-CheckLog "❌ Claude Code installation has $($issuesFound.Count) issue(s)" -Level "Error"
+        Write-CheckLog "Claude Code installation has $($issuesFound.Count) issue(s)" -Level "Error"
     }
     
     Write-Host ""
@@ -353,7 +353,7 @@ function Test-CursorInstallation {
         Write-CheckLog "Cursor rules directory not found: $CursorRulesPath" -Level "Error"
         $issuesFound += "Missing Cursor rules directory"
     } else {
-        Write-CheckLog "Cursor rules directory found ✓" -Level "Success"
+        Write-CheckLog "Cursor rules directory found" -Level "Success"
     }
     
     # Check command files
@@ -364,21 +364,21 @@ function Test-CursorInstallation {
         
         if ($result.Valid) {
             if ($Detailed) {
-                Write-CheckLog "Command $cmd: $($result.Size) bytes ✓" -Level "Success"
+                Write-CheckLog "Command $cmd - $($result.Size) bytes" -Level "Success"
             }
         } elseif ($result.Exists) {
-            Write-CheckLog "Command $cmd: File exists but may be corrupted" -Level "Warning"
+            Write-CheckLog "Command $cmd - File exists but may be corrupted" -Level "Warning"
             $issuesFound += "Potentially corrupted Cursor command: $cmd"
         } else {
-            Write-CheckLog "Command $cmd: File missing" -Level "Error"
+            Write-CheckLog "Command $cmd - File missing" -Level "Error"
             $issuesFound += "Missing Cursor command: $cmd"
         }
     }
     
     if ($issuesFound.Count -eq 0) {
-        Write-CheckLog "✅ Cursor installation verification passed!" -Level "Success"
+        Write-CheckLog "Cursor installation verification passed!" -Level "Success"
     } else {
-        Write-CheckLog "❌ Cursor installation has $($issuesFound.Count) issue(s)" -Level "Error"
+        Write-CheckLog "Cursor installation has $($issuesFound.Count) issue(s)" -Level "Error"
     }
     
     Write-Host ""
@@ -396,33 +396,33 @@ function Show-TroubleshootingGuide {
     Write-CheckLog "Troubleshooting Guide" -Level "Header"
     
     if ($Issues -match "Missing base directory|Missing.*directory") {
-        Write-CheckLog "📋 Missing Directories:" -Level "Info"
+        Write-CheckLog "Missing Directories:" -Level "Info"
         Write-CheckLog "   Run the setup script again: .\setup.ps1" -Level "Info"
         Write-Host ""
     }
     
     if ($Issues -match "Missing.*file") {
-        Write-CheckLog "📋 Missing Files:" -Level "Info"
+        Write-CheckLog "Missing Files:" -Level "Info"
         Write-CheckLog "   Re-run setup with overwrite flags:" -Level "Info"
         Write-CheckLog "   .\setup.ps1 -OverwriteInstructions -OverwriteStandards" -Level "Info"
         Write-Host ""
     }
     
     if ($Issues -match "Missing Claude") {
-        Write-CheckLog "📋 Claude Code Issues:" -Level "Info"
+        Write-CheckLog "Claude Code Issues:" -Level "Info"
         Write-CheckLog "   Re-run Claude Code setup: .\setup-claude-code.ps1" -Level "Info"
         Write-Host ""
     }
     
     if ($Issues -match "Missing Cursor") {
-        Write-CheckLog "📋 Cursor Issues:" -Level "Info"
+        Write-CheckLog "Cursor Issues:" -Level "Info"
         Write-CheckLog "   Make sure you're in your novel project directory" -Level "Info"
         Write-CheckLog "   Re-run Cursor setup: .\setup-cursor.ps1" -Level "Info"
         Write-Host ""
     }
     
     if ($Issues -match "corrupted") {
-        Write-CheckLog "📋 Corrupted Files:" -Level "Info"
+        Write-CheckLog "Corrupted Files:" -Level "Info"
         Write-CheckLog "   Check your internet connection" -Level "Info"
         Write-CheckLog "   Re-run setup with overwrite flags" -Level "Info"
         Write-Host ""
@@ -431,7 +431,7 @@ function Show-TroubleshootingGuide {
 
 # Main verification process
 try {
-    Write-Host "📋 Novel-OS Installation Verification for Windows (PowerShell)" -ForegroundColor Cyan
+    Write-Host "Novel-OS Installation Verification for Windows (PowerShell)" -ForegroundColor Cyan
     Write-Host "==============================================================" -ForegroundColor Cyan
     Write-Host ""
 
@@ -462,9 +462,9 @@ try {
     Write-CheckLog "Verification Summary" -Level "Header"
     
     if ($allIssues.Count -eq 0) {
-        Write-CheckLog "🎉 All verifications passed! Your Novel-OS installation is working correctly." -Level "Success"
+        Write-CheckLog "All verifications passed! Your Novel-OS installation is working correctly." -Level "Success"
     } else {
-        Write-CheckLog "⚠️ Found $($allIssues.Count) issue(s) that need attention:" -Level "Warning"
+        Write-CheckLog "Found $($allIssues.Count) issue(s) that need attention:" -Level "Warning"
         foreach ($issue in $allIssues | Select-Object -Unique) {
             Write-CheckLog "   • $issue" -Level "Warning"
         }
@@ -479,6 +479,6 @@ try {
     Write-Host ""
 }
 catch {
-    Write-CheckLog "❌ Verification failed: $($_.Exception.Message)" -Level "Error"
+    Write-CheckLog "Verification failed: $($_.Exception.Message)" -Level "Error"
     exit 1
 }

@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 REM Novel-OS Claude Code Setup Script for Windows
 REM This script installs Novel-OS commands for Claude Code
 
-echo 📚 Novel-OS Claude Code Setup for Windows
+echo [INFO] Novel-OS Claude Code Setup for Windows
 echo ==========================================
 echo.
 
@@ -14,7 +14,7 @@ if not exist "%USERPROFILE%\.novel-os\standards" goto missing_installation
 goto continue_setup
 
 :missing_installation
-echo ⚠️  Novel-OS base installation not found!
+echo [WARN]  Novel-OS base installation not found!
 echo.
 echo Please install the Novel-OS base installation first:
 echo.
@@ -31,46 +31,46 @@ REM Base URL for raw GitHub content
 set BASE_URL=https://raw.githubusercontent.com/forsonny/book-os/main
 
 REM Create directories
-echo 📁 Creating directories...
+echo [INFO] Creating directories...
 if not exist "%USERPROFILE%\.claude\commands" mkdir "%USERPROFILE%\.claude\commands"
 if not exist "%USERPROFILE%\.claude\agents" mkdir "%USERPROFILE%\.claude\agents"
 
 REM Download command files for Claude Code
 echo.
-echo 📥 Downloading Claude Code command files to %USERPROFILE%\.claude\commands\
+echo [INFO] Downloading Claude Code command files to %USERPROFILE%\.claude\commands\
 
 REM Commands
 set commands=plan-novel create-outline write-scenes analyze-manuscript
 
 for %%c in (%commands%) do (
     if exist "%USERPROFILE%\.claude\commands\%%c.md" (
-        echo   ⚠️  %USERPROFILE%\.claude\commands\%%c.md already exists - skipping
+        echo   [WARN]  %USERPROFILE%\.claude\commands\%%c.md already exists - skipping
     ) else (
         curl -s -o "%USERPROFILE%\.claude\commands\%%c.md" "%BASE_URL%/commands/%%c.md"
-        echo   ✓ %USERPROFILE%\.claude\commands\%%c.md
+        echo   [OK] %USERPROFILE%\.claude\commands\%%c.md
     )
 )
 
 REM Download Claude Code agents
 echo.
-echo 📥 Downloading Claude Code subagents to %USERPROFILE%\.claude\agents\
+echo [INFO] Downloading Claude Code subagents to %USERPROFILE%\.claude\agents\
 
 REM List of agent files to download
 set agents=prose-reviewer context-researcher writing-workflow manuscript-creator date-checker continuity-checker
 
 for %%a in (%agents%) do (
     if exist "%USERPROFILE%\.claude\agents\%%a.md" (
-        echo   ⚠️  %USERPROFILE%\.claude\agents\%%a.md already exists - skipping
+        echo   [WARN]  %USERPROFILE%\.claude\agents\%%a.md already exists - skipping
     ) else (
         curl -s -o "%USERPROFILE%\.claude\agents\%%a.md" "%BASE_URL%/claude-code/agents/%%a.md"
-        echo   ✓ %USERPROFILE%\.claude\agents\%%a.md
+        echo   [OK] %USERPROFILE%\.claude\agents\%%a.md
     )
 )
 
 echo.
-echo ✅ Novel-OS Claude Code installation complete!
+echo [OK] Novel-OS Claude Code installation complete!
 echo.
-echo 📍 Files installed to:
+echo [INFO] Files installed to:
 echo    %USERPROFILE%\.claude\commands\        - Claude Code novel writing commands
 echo    %USERPROFILE%\.claude\agents\          - Claude Code specialized writing subagents
 echo.
@@ -88,5 +88,4 @@ echo.
 echo Write scenes and chapters with:
 echo   /write-scenes
 echo.
-echo Happy novel writing with AI assistance! 📚✨
-echo.
+echo Happy novel writing with AI assistance! [INFO]echo.

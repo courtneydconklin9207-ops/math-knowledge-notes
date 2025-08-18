@@ -4,14 +4,14 @@ setlocal enabledelayedexpansion
 REM Novel-OS Installation Verification Script for Windows (Batch Wrapper)
 REM This batch file provides a simple interface to the PowerShell verification script
 
-echo 📋 Novel-OS Installation Verification
+echo [INFO] Novel-OS Installation Verification
 echo ====================================
 echo.
 
 REM Check if PowerShell is available
 powershell -Command "Get-Host" >nul 2>&1
 if %errorlevel% neq 0 (
-    echo ❌ PowerShell is not available on this system.
+    echo [ERROR] PowerShell is not available on this system.
     echo.
     echo The verification script requires PowerShell 5.1 or higher.
     echo Please install PowerShell or use the basic verification below.
@@ -22,7 +22,7 @@ if %errorlevel% neq 0 (
 REM Check PowerShell version
 for /f "tokens=*" %%i in ('powershell -Command "$PSVersionTable.PSVersion.Major"') do set PS_MAJOR=%%i
 if %PS_MAJOR% LSS 5 (
-    echo ⚠️  PowerShell version %PS_MAJOR% detected. Version 5.1+ recommended.
+    echo [WARN]  PowerShell version %PS_MAJOR% detected. Version 5.1+ recommended.
     echo.
     echo Would you like to continue with basic verification? ^(Y/N^)
     set /p CONTINUE=
@@ -52,7 +52,7 @@ echo.
 if exist verify-installation.ps1 (
     powershell -ExecutionPolicy Bypass -File "verify-installation.ps1" %PS_ARGS%
 ) else (
-    echo ❌ PowerShell verification script not found: verify-installation.ps1
+    echo [ERROR] PowerShell verification script not found: verify-installation.ps1
     echo.
     echo Falling back to basic verification...
     goto basic_check
@@ -83,39 +83,39 @@ echo Running basic verification...
 echo.
 
 REM Check base Novel-OS installation
-echo 📁 Checking base Novel-OS installation...
+echo [INFO] Checking base Novel-OS installation...
 
 if exist "%USERPROFILE%\.novel-os" (
-    echo ✅ Novel-OS directory found: %USERPROFILE%\.novel-os
+    echo [OK] Novel-OS directory found: %USERPROFILE%\.novel-os
     
     REM Check key directories
     if exist "%USERPROFILE%\.novel-os\standards" (
-        echo ✅ Standards directory found
+        echo [OK] Standards directory found
     ) else (
-        echo ❌ Standards directory missing
+        echo [ERROR] Standards directory missing
     )
     
     if exist "%USERPROFILE%\.novel-os\instructions" (
-        echo ✅ Instructions directory found
+        echo [OK] Instructions directory found
     ) else (
-        echo ❌ Instructions directory missing
+        echo [ERROR] Instructions directory missing
     )
     
     REM Check key files
     if exist "%USERPROFILE%\.novel-os\standards\writing-style.md" (
-        echo ✅ Writing style standards found
+        echo [OK] Writing style standards found
     ) else (
-        echo ❌ Writing style standards missing
+        echo [ERROR] Writing style standards missing
     )
     
     if exist "%USERPROFILE%\.novel-os\instructions\core\plan-novel.md" (
-        echo ✅ Plan novel instructions found
+        echo [OK] Plan novel instructions found
     ) else (
-        echo ❌ Plan novel instructions missing
+        echo [ERROR] Plan novel instructions missing
     )
     
 ) else (
-    echo ❌ Novel-OS directory not found: %USERPROFILE%\.novel-os
+    echo [ERROR] Novel-OS directory not found: %USERPROFILE%\.novel-os
     echo.
     echo To install Novel-OS, run: setup.bat
 )
@@ -123,13 +123,13 @@ if exist "%USERPROFILE%\.novel-os" (
 echo.
 
 REM Check Claude Code installation  
-echo 📁 Checking Claude Code installation...
+echo [INFO] Checking Claude Code installation...
 
 if exist "%USERPROFILE%\.claude" (
-    echo ✅ Claude directory found
+    echo [OK] Claude directory found
     
     if exist "%USERPROFILE%\.claude\commands" (
-        echo ✅ Claude commands directory found
+        echo [OK] Claude commands directory found
         
         REM Check for command files
         set CLAUDE_COMMANDS=0
@@ -138,13 +138,13 @@ if exist "%USERPROFILE%\.claude" (
         if exist "%USERPROFILE%\.claude\commands\write-scenes.md" set /a CLAUDE_COMMANDS+=1
         if exist "%USERPROFILE%\.claude\commands\analyze-manuscript.md" set /a CLAUDE_COMMANDS+=1
         
-        echo ✅ Found !CLAUDE_COMMANDS!/4 Claude command files
+        echo [OK] Found !CLAUDE_COMMANDS!/4 Claude command files
     ) else (
-        echo ❌ Claude commands directory missing
+        echo [ERROR] Claude commands directory missing
     )
     
     if exist "%USERPROFILE%\.claude\agents" (
-        echo ✅ Claude agents directory found
+        echo [OK] Claude agents directory found
         
         REM Check for agent files
         set CLAUDE_AGENTS=0
@@ -155,23 +155,23 @@ if exist "%USERPROFILE%\.claude" (
         if exist "%USERPROFILE%\.claude\agents\date-checker.md" set /a CLAUDE_AGENTS+=1
         if exist "%USERPROFILE%\.claude\agents\continuity-checker.md" set /a CLAUDE_AGENTS+=1
         
-        echo ✅ Found !CLAUDE_AGENTS!/6 Claude agent files
+        echo [OK] Found !CLAUDE_AGENTS!/6 Claude agent files
     ) else (
-        echo ❌ Claude agents directory missing
+        echo [ERROR] Claude agents directory missing
     )
     
 ) else (
-    echo ⚠️  Claude directory not found ^(Claude Code not installed^)
+    echo [WARN]  Claude directory not found ^(Claude Code not installed^)
     echo    To install: setup-claude-code.bat
 )
 
 echo.
 
 REM Check Cursor installation in current directory
-echo 📁 Checking Cursor installation in current directory...
+echo [INFO] Checking Cursor installation in current directory...
 
 if exist ".cursor\rules" (
-    echo ✅ Cursor rules directory found
+    echo [OK] Cursor rules directory found
     
     REM Check for Cursor command files
     set CURSOR_COMMANDS=0
@@ -180,17 +180,17 @@ if exist ".cursor\rules" (
     if exist ".cursor\rules\write-scenes.mdc" set /a CURSOR_COMMANDS+=1
     if exist ".cursor\rules\analyze-manuscript.mdc" set /a CURSOR_COMMANDS+=1
     
-    echo ✅ Found !CURSOR_COMMANDS!/4 Cursor command files
+    echo [OK] Found !CURSOR_COMMANDS!/4 Cursor command files
     
 ) else (
-    echo ⚠️  Cursor rules directory not found ^(Cursor not installed in this project^)
+    echo [WARN]  Cursor rules directory not found ^(Cursor not installed in this project^)
     echo    To install: setup-cursor.bat
 )
 
 echo.
 
 REM Summary
-echo 📋 Basic Verification Complete
+echo [INFO] Basic Verification Complete
 echo.
 echo For detailed verification and troubleshooting, please:
 echo 1. Install PowerShell 5.1+ if available

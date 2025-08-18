@@ -38,7 +38,7 @@ echo.
 exit /b 0
 
 :start_setup
-echo 📚 Novel-OS Setup Script for Windows
+echo [INFO] Novel-OS Setup Script for Windows
 echo ====================================
 echo.
 
@@ -46,7 +46,7 @@ REM Base URL for raw GitHub content
 set BASE_URL=https://raw.githubusercontent.com/forsonny/book-os/main
 
 REM Create directories
-echo 📁 Creating directories...
+echo [INFO] Creating directories...
 if not exist "%USERPROFILE%\.novel-os\standards" mkdir "%USERPROFILE%\.novel-os\standards"
 if not exist "%USERPROFILE%\.novel-os\standards\writing-style" mkdir "%USERPROFILE%\.novel-os\standards\writing-style"
 if not exist "%USERPROFILE%\.novel-os\standards\genre-guides" mkdir "%USERPROFILE%\.novel-os\standards\genre-guides"
@@ -56,183 +56,183 @@ if not exist "%USERPROFILE%\.novel-os\instructions\meta" mkdir "%USERPROFILE%\.n
 
 REM Download standards files
 echo.
-echo 📥 Downloading writing standards files to %USERPROFILE%\.novel-os\standards\
+echo [INFO] Downloading writing standards files to %USERPROFILE%\.novel-os\standards\
 
 REM writing-style.md
 if exist "%USERPROFILE%\.novel-os\standards\writing-style.md" if "%OVERWRITE_STANDARDS%"=="false" (
-    echo   ⚠️  %USERPROFILE%\.novel-os\standards\writing-style.md already exists - skipping
+    echo   [WARN]  %USERPROFILE%\.novel-os\standards\writing-style.md already exists - skipping
 ) else (
     curl -s -o "%USERPROFILE%\.novel-os\standards\writing-style.md" "%BASE_URL%/standards/writing-style.md"
     if "%OVERWRITE_STANDARDS%"=="true" (
-        echo   ✓ %USERPROFILE%\.novel-os\standards\writing-style.md ^(overwritten^)
+        echo   [OK] %USERPROFILE%\.novel-os\standards\writing-style.md ^(overwritten^)
     ) else (
-        echo   ✓ %USERPROFILE%\.novel-os\standards\writing-style.md
+        echo   [OK] %USERPROFILE%\.novel-os\standards\writing-style.md
     )
 )
 
 REM narrative-techniques.md
 if exist "%USERPROFILE%\.novel-os\standards\narrative-techniques.md" if "%OVERWRITE_STANDARDS%"=="false" (
-    echo   ⚠️  %USERPROFILE%\.novel-os\standards\narrative-techniques.md already exists - skipping
+    echo   [WARN]  %USERPROFILE%\.novel-os\standards\narrative-techniques.md already exists - skipping
 ) else (
     curl -s -o "%USERPROFILE%\.novel-os\standards\narrative-techniques.md" "%BASE_URL%/standards/narrative-techniques.md"
     if "%OVERWRITE_STANDARDS%"=="true" (
-        echo   ✓ %USERPROFILE%\.novel-os\standards\narrative-techniques.md ^(overwritten^)
+        echo   [OK] %USERPROFILE%\.novel-os\standards\narrative-techniques.md ^(overwritten^)
     ) else (
-        echo   ✓ %USERPROFILE%\.novel-os\standards\narrative-techniques.md
+        echo   [OK] %USERPROFILE%\.novel-os\standards\narrative-techniques.md
     )
 )
 
 REM Download writing-style subdirectory files
 echo.
-echo 📥 Downloading writing style files to %USERPROFILE%\.novel-os\standards\writing-style\
+echo [INFO] Downloading writing style files to %USERPROFILE%\.novel-os\standards\writing-style\
 
 REM description-style.md
 if exist "%USERPROFILE%\.novel-os\standards\writing-style\description-style.md" if "%OVERWRITE_STANDARDS%"=="false" (
-    echo   ⚠️  %USERPROFILE%\.novel-os\standards\writing-style\description-style.md already exists - skipping
+    echo   [WARN]  %USERPROFILE%\.novel-os\standards\writing-style\description-style.md already exists - skipping
 ) else (
     curl -s -o "%USERPROFILE%\.novel-os\standards\writing-style\description-style.md" "%BASE_URL%/standards/writing-style/description-style.md"
     if "%OVERWRITE_STANDARDS%"=="true" (
-        echo   ✓ %USERPROFILE%\.novel-os\standards\writing-style\description-style.md ^(overwritten^)
+        echo   [OK] %USERPROFILE%\.novel-os\standards\writing-style\description-style.md ^(overwritten^)
     ) else (
-        echo   ✓ %USERPROFILE%\.novel-os\standards\writing-style\description-style.md
+        echo   [OK] %USERPROFILE%\.novel-os\standards\writing-style\description-style.md
     )
 )
 
 REM Download genre-guides subdirectory files
 echo.
-echo 📥 Downloading genre guide files to %USERPROFILE%\.novel-os\standards\genre-guides\
+echo [INFO] Downloading genre guide files to %USERPROFILE%\.novel-os\standards\genre-guides\
 
 REM literary-fiction.md
 if exist "%USERPROFILE%\.novel-os\standards\genre-guides\literary-fiction.md" if "%OVERWRITE_STANDARDS%"=="false" (
-    echo   ⚠️  %USERPROFILE%\.novel-os\standards\genre-guides\literary-fiction.md already exists - skipping
+    echo   [WARN]  %USERPROFILE%\.novel-os\standards\genre-guides\literary-fiction.md already exists - skipping
 ) else (
     curl -s -o "%USERPROFILE%\.novel-os\standards\genre-guides\literary-fiction.md" "%BASE_URL%/standards/genre-guides/literary-fiction.md"
     if "%OVERWRITE_STANDARDS%"=="true" (
-        echo   ✓ %USERPROFILE%\.novel-os\standards\genre-guides\literary-fiction.md ^(overwritten^)
+        echo   [OK] %USERPROFILE%\.novel-os\standards\genre-guides\literary-fiction.md ^(overwritten^)
     ) else (
-        echo   ✓ %USERPROFILE%\.novel-os\standards\genre-guides\literary-fiction.md
+        echo   [OK] %USERPROFILE%\.novel-os\standards\genre-guides\literary-fiction.md
     )
 )
 
 REM mystery-thriller.md
 if exist "%USERPROFILE%\.novel-os\standards\genre-guides\mystery-thriller.md" if "%OVERWRITE_STANDARDS%"=="false" (
-    echo   ⚠️  %USERPROFILE%\.novel-os\standards\genre-guides\mystery-thriller.md already exists - skipping
+    echo   [WARN]  %USERPROFILE%\.novel-os\standards\genre-guides\mystery-thriller.md already exists - skipping
 ) else (
     curl -s -o "%USERPROFILE%\.novel-os\standards\genre-guides\mystery-thriller.md" "%BASE_URL%/standards/genre-guides/mystery-thriller.md"
     if "%OVERWRITE_STANDARDS%"=="true" (
-        echo   ✓ %USERPROFILE%\.novel-os\standards\genre-guides\mystery-thriller.md ^(overwritten^)
+        echo   [OK] %USERPROFILE%\.novel-os\standards\genre-guides\mystery-thriller.md ^(overwritten^)
     ) else (
-        echo   ✓ %USERPROFILE%\.novel-os\standards\genre-guides\mystery-thriller.md
+        echo   [OK] %USERPROFILE%\.novel-os\standards\genre-guides\mystery-thriller.md
     )
 )
 
 REM fantasy-sci-fi.md
 if exist "%USERPROFILE%\.novel-os\standards\genre-guides\fantasy-sci-fi.md" if "%OVERWRITE_STANDARDS%"=="false" (
-    echo   ⚠️  %USERPROFILE%\.novel-os\standards\genre-guides\fantasy-sci-fi.md already exists - skipping
+    echo   [WARN]  %USERPROFILE%\.novel-os\standards\genre-guides\fantasy-sci-fi.md already exists - skipping
 ) else (
     curl -s -o "%USERPROFILE%\.novel-os\standards\genre-guides\fantasy-sci-fi.md" "%BASE_URL%/standards/genre-guides/fantasy-sci-fi.md"
     if "%OVERWRITE_STANDARDS%"=="true" (
-        echo   ✓ %USERPROFILE%\.novel-os\standards\genre-guides\fantasy-sci-fi.md ^(overwritten^)
+        echo   [OK] %USERPROFILE%\.novel-os\standards\genre-guides\fantasy-sci-fi.md ^(overwritten^)
     ) else (
-        echo   ✓ %USERPROFILE%\.novel-os\standards\genre-guides\fantasy-sci-fi.md
+        echo   [OK] %USERPROFILE%\.novel-os\standards\genre-guides\fantasy-sci-fi.md
     )
 )
 
 REM Download instruction files
 echo.
-echo 📥 Downloading instruction files to %USERPROFILE%\.novel-os\instructions\
+echo [INFO] Downloading instruction files to %USERPROFILE%\.novel-os\instructions\
 
 REM Core instruction files
-echo   📂 Core instructions:
+echo   [INFO] Core instructions:
 
 REM plan-novel.md
 if exist "%USERPROFILE%\.novel-os\instructions\core\plan-novel.md" if "%OVERWRITE_INSTRUCTIONS%"=="false" (
-    echo     ⚠️  %USERPROFILE%\.novel-os\instructions\core\plan-novel.md already exists - skipping
+    echo     [WARN]  %USERPROFILE%\.novel-os\instructions\core\plan-novel.md already exists - skipping
 ) else (
     curl -s -o "%USERPROFILE%\.novel-os\instructions\core\plan-novel.md" "%BASE_URL%/instructions/core/plan-novel.md"
     if "%OVERWRITE_INSTRUCTIONS%"=="true" (
-        echo     ✓ %USERPROFILE%\.novel-os\instructions\core\plan-novel.md ^(overwritten^)
+        echo     [OK] %USERPROFILE%\.novel-os\instructions\core\plan-novel.md ^(overwritten^)
     ) else (
-        echo     ✓ %USERPROFILE%\.novel-os\instructions\core\plan-novel.md
+        echo     [OK] %USERPROFILE%\.novel-os\instructions\core\plan-novel.md
     )
 )
 
 REM create-outline.md
 if exist "%USERPROFILE%\.novel-os\instructions\core\create-outline.md" if "%OVERWRITE_INSTRUCTIONS%"=="false" (
-    echo     ⚠️  %USERPROFILE%\.novel-os\instructions\core\create-outline.md already exists - skipping
+    echo     [WARN]  %USERPROFILE%\.novel-os\instructions\core\create-outline.md already exists - skipping
 ) else (
     curl -s -o "%USERPROFILE%\.novel-os\instructions\core\create-outline.md" "%BASE_URL%/instructions/core/create-outline.md"
     if "%OVERWRITE_INSTRUCTIONS%"=="true" (
-        echo     ✓ %USERPROFILE%\.novel-os\instructions\core\create-outline.md ^(overwritten^)
+        echo     [OK] %USERPROFILE%\.novel-os\instructions\core\create-outline.md ^(overwritten^)
     ) else (
-        echo     ✓ %USERPROFILE%\.novel-os\instructions\core\create-outline.md
+        echo     [OK] %USERPROFILE%\.novel-os\instructions\core\create-outline.md
     )
 )
 
 REM write-scenes.md
 if exist "%USERPROFILE%\.novel-os\instructions\core\write-scenes.md" if "%OVERWRITE_INSTRUCTIONS%"=="false" (
-    echo     ⚠️  %USERPROFILE%\.novel-os\instructions\core\write-scenes.md already exists - skipping
+    echo     [WARN]  %USERPROFILE%\.novel-os\instructions\core\write-scenes.md already exists - skipping
 ) else (
     curl -s -o "%USERPROFILE%\.novel-os\instructions\core\write-scenes.md" "%BASE_URL%/instructions/core/write-scenes.md"
     if "%OVERWRITE_INSTRUCTIONS%"=="true" (
-        echo     ✓ %USERPROFILE%\.novel-os\instructions\core\write-scenes.md ^(overwritten^)
+        echo     [OK] %USERPROFILE%\.novel-os\instructions\core\write-scenes.md ^(overwritten^)
     ) else (
-        echo     ✓ %USERPROFILE%\.novel-os\instructions\core\write-scenes.md
+        echo     [OK] %USERPROFILE%\.novel-os\instructions\core\write-scenes.md
     )
 )
 
 REM write-scene.md
 if exist "%USERPROFILE%\.novel-os\instructions\core\write-scene.md" if "%OVERWRITE_INSTRUCTIONS%"=="false" (
-    echo     ⚠️  %USERPROFILE%\.novel-os\instructions\core\write-scene.md already exists - skipping
+    echo     [WARN]  %USERPROFILE%\.novel-os\instructions\core\write-scene.md already exists - skipping
 ) else (
     curl -s -o "%USERPROFILE%\.novel-os\instructions\core\write-scene.md" "%BASE_URL%/instructions/core/write-scene.md"
     if "%OVERWRITE_INSTRUCTIONS%"=="true" (
-        echo     ✓ %USERPROFILE%\.novel-os\instructions\core\write-scene.md ^(overwritten^)
+        echo     [OK] %USERPROFILE%\.novel-os\instructions\core\write-scene.md ^(overwritten^)
     ) else (
-        echo     ✓ %USERPROFILE%\.novel-os\instructions\core\write-scene.md
+        echo     [OK] %USERPROFILE%\.novel-os\instructions\core\write-scene.md
     )
 )
 
 REM analyze-manuscript.md
 if exist "%USERPROFILE%\.novel-os\instructions\core\analyze-manuscript.md" if "%OVERWRITE_INSTRUCTIONS%"=="false" (
-    echo     ⚠️  %USERPROFILE%\.novel-os\instructions\core\analyze-manuscript.md already exists - skipping
+    echo     [WARN]  %USERPROFILE%\.novel-os\instructions\core\analyze-manuscript.md already exists - skipping
 ) else (
     curl -s -o "%USERPROFILE%\.novel-os\instructions\core\analyze-manuscript.md" "%BASE_URL%/instructions/core/analyze-manuscript.md"
     if "%OVERWRITE_INSTRUCTIONS%"=="true" (
-        echo     ✓ %USERPROFILE%\.novel-os\instructions\core\analyze-manuscript.md ^(overwritten^)
+        echo     [OK] %USERPROFILE%\.novel-os\instructions\core\analyze-manuscript.md ^(overwritten^)
     ) else (
-        echo     ✓ %USERPROFILE%\.novel-os\instructions\core\analyze-manuscript.md
+        echo     [OK] %USERPROFILE%\.novel-os\instructions\core\analyze-manuscript.md
     )
 )
 
 REM Meta instruction files
 echo.
-echo   📂 Meta instructions:
+echo   [INFO] Meta instructions:
 
 REM pre-flight.md
 if exist "%USERPROFILE%\.novel-os\instructions\meta\pre-flight.md" if "%OVERWRITE_INSTRUCTIONS%"=="false" (
-    echo     ⚠️  %USERPROFILE%\.novel-os\instructions\meta\pre-flight.md already exists - skipping
+    echo     [WARN]  %USERPROFILE%\.novel-os\instructions\meta\pre-flight.md already exists - skipping
 ) else (
     curl -s -o "%USERPROFILE%\.novel-os\instructions\meta\pre-flight.md" "%BASE_URL%/instructions/meta/pre-flight.md"
     if "%OVERWRITE_INSTRUCTIONS%"=="true" (
-        echo     ✓ %USERPROFILE%\.novel-os\instructions\meta\pre-flight.md ^(overwritten^)
+        echo     [OK] %USERPROFILE%\.novel-os\instructions\meta\pre-flight.md ^(overwritten^)
     ) else (
-        echo     ✓ %USERPROFILE%\.novel-os\instructions\meta\pre-flight.md
+        echo     [OK] %USERPROFILE%\.novel-os\instructions\meta\pre-flight.md
     )
 )
 
 echo.
-echo ✅ Novel-OS base installation complete!
+echo [OK] Novel-OS base installation complete!
 echo.
-echo 📍 Files installed to:
+echo [INFO] Files installed to:
 echo    %USERPROFILE%\.novel-os\standards\     - Your writing standards
 echo    %USERPROFILE%\.novel-os\instructions\  - Novel-OS instructions
 echo.
 if "%OVERWRITE_INSTRUCTIONS%"=="false" if "%OVERWRITE_STANDARDS%"=="false" (
-    echo 💡 Note: Existing files were skipped to preserve your customizations
+    echo [INFO] Note: Existing files were skipped to preserve your customizations
     echo    Use --overwrite-instructions or --overwrite-standards to update specific files
 ) else (
-    echo 💡 Note: Some files were overwritten based on your flags
+    echo [INFO] Note: Some files were overwritten based on your flags
     if "%OVERWRITE_INSTRUCTIONS%"=="false" (
         echo    Existing instruction files were preserved
     )

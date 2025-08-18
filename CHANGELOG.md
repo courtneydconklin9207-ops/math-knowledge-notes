@@ -5,7 +5,7 @@ All notable changes to Novel-OS will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] - 2025-08-18
+## [1.0.0] - 2025-01-15
 
 ### Added
 - **Initial Release** - Complete Novel-OS framework for AI-assisted novel writing
@@ -45,4 +45,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **AI-Assisted Quality Review**: Automated prose review and style consistency checking
 
 [1.0.0]: https://github.com/forsonny/book-os/releases/tag/novel-os-v1.0.0
-

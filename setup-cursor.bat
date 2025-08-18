@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 REM Novel-OS Cursor Setup Script for Windows
 REM This script installs Novel-OS commands for Cursor in the current project
 
-echo 📚 Novel-OS Cursor Setup for Windows
+echo [INFO] Novel-OS Cursor Setup for Windows
 echo =====================================
 echo.
 
@@ -14,7 +14,7 @@ if not exist "%USERPROFILE%\.novel-os\standards" goto missing_installation
 goto continue_setup
 
 :missing_installation
-echo ⚠️  Novel-OS base installation not found!
+echo [WARN]  Novel-OS base installation not found!
 echo.
 echo Please install the Novel-OS base installation first:
 echo.
@@ -28,14 +28,14 @@ exit /b 1
 
 :continue_setup
 echo.
-echo 📁 Creating .cursor\rules directory...
+echo [INFO] Creating .cursor\rules directory...
 if not exist ".cursor\rules" mkdir ".cursor\rules"
 
 REM Base URL for raw GitHub content
 set BASE_URL=https://raw.githubusercontent.com/forsonny/book-os/main
 
 echo.
-echo 📥 Downloading and setting up Cursor command files...
+echo [INFO] Downloading and setting up Cursor command files...
 
 REM Process each command file
 set commands=plan-novel create-outline write-scenes analyze-manuscript
@@ -45,9 +45,9 @@ for %%c in (%commands%) do (
 )
 
 echo.
-echo ✅ Novel-OS Cursor setup complete!
+echo [OK] Novel-OS Cursor setup complete!
 echo.
-echo 📍 Files installed to:
+echo [INFO] Files installed to:
 echo    .cursor\rules\             - Cursor novel writing command rules
 echo.
 echo Next steps:
@@ -58,8 +58,7 @@ echo   @analyze-manuscript - Add Novel-OS to an existing manuscript
 echo   @create-outline    - Create a story outline ^(or simply ask 'what's next?'^)
 echo   @write-scenes      - Write scenes and chapters
 echo.
-echo Happy novel writing with AI assistance! 📚✨
-echo.
+echo Happy novel writing with AI assistance! [INFO]echo.
 goto :eof
 
 :process_command_file
@@ -70,7 +69,7 @@ set target_file=.cursor\rules\%cmd%.mdc
 REM Download the file
 curl -s -o "%temp_file%" "%BASE_URL%/commands/%cmd%.md"
 if %errorlevel% neq 0 (
-    echo   ❌ Failed to download %cmd%.md
+    echo   [ERROR] Failed to download %cmd%.md
     exit /b 1
 )
 
@@ -86,5 +85,5 @@ type "%temp_file%"
 REM Clean up temp file
 del "%temp_file%" >nul 2>&1
 
-echo   ✓ .cursor\rules\%cmd%.mdc
+echo   [OK] .cursor\rules\%cmd%.mdc
 goto :eof

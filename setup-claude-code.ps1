@@ -57,10 +57,10 @@ function Write-StepLog {
     }
     
     $icons = @{
-        "Info" = "📁"
-        "Success" = "✓"
-        "Warning" = "⚠️"
-        "Error" = "❌"
+        "Info" = "[INFO]"
+        "Success" = "[OK]"
+        "Warning" = "[WARN]"
+        "Error" = "[ERROR]"
     }
     
     Write-Host "$($icons[$Level]) $Message" -ForegroundColor $colors[$Level]
@@ -150,10 +150,10 @@ function Test-ClaudeInstallation {
     }
     
     if ($missingFiles.Count -eq 0) {
-        Write-StepLog "✅ All Claude Code files verified successfully!" -Level "Success"
+        Write-StepLog "All Claude Code files verified successfully!" -Level "Success"
         return $true
     } else {
-        Write-StepLog "❌ Missing files detected:" -Level "Error"
+        Write-StepLog "Missing files detected:" -Level "Error"
         foreach ($file in $missingFiles) {
             Write-StepLog "   Missing: $file" -Level "Error"
         }
@@ -163,7 +163,7 @@ function Test-ClaudeInstallation {
 
 # Main installation process
 try {
-    Write-Host "📚 Novel-OS Claude Code Setup for Windows (PowerShell)" -ForegroundColor Cyan
+    Write-Host "Novel-OS Claude Code Setup for Windows (PowerShell)" -ForegroundColor Cyan
     Write-Host "====================================================" -ForegroundColor Cyan
     Write-Host ""
 
@@ -171,7 +171,7 @@ try {
     Update-Progress "Checking Novel-OS base installation"
     
     if (-not (Test-Path (Join-Path $NovelOSPath "instructions")) -or -not (Test-Path (Join-Path $NovelOSPath "standards"))) {
-        Write-StepLog "⚠️  Novel-OS base installation not found!" -Level "Error"
+        Write-StepLog "Novel-OS base installation not found!" -Level "Error"
         Write-Host ""
         Write-StepLog "Please install the Novel-OS base installation first:" -Level "Info"
         Write-Host ""
@@ -189,7 +189,7 @@ try {
 
     # Create directories
     Update-Progress "Creating directories"
-    Write-StepLog "📁 Creating directories..." -Level "Info"
+    Write-StepLog "Creating directories..." -Level "Info"
     
     if (-not (Test-Path $ClaudeCommandsPath)) {
         New-Item -Path $ClaudeCommandsPath -ItemType Directory -Force | Out-Null
@@ -201,7 +201,7 @@ try {
 
     # Download command files for Claude Code
     Write-Host ""
-    Write-StepLog "📥 Downloading Claude Code command files..." -Level "Info"
+    Write-StepLog "Downloading Claude Code command files..." -Level "Info"
     
     $commands = @("plan-novel", "create-outline", "write-scenes", "analyze-manuscript")
     foreach ($cmd in $commands) {
@@ -212,7 +212,7 @@ try {
 
     # Download Claude Code agents
     Write-Host ""
-    Write-StepLog "📥 Downloading Claude Code subagents..." -Level "Info"
+    Write-StepLog "Downloading Claude Code subagents..." -Level "Info"
     
     $agents = @("prose-reviewer", "context-researcher", "writing-workflow", "manuscript-creator", "date-checker", "continuity-checker")
     foreach ($agent in $agents) {
@@ -233,9 +233,9 @@ try {
     
     # Success message
     Write-Host ""
-    Write-StepLog "✅ Novel-OS Claude Code installation complete!" -Level "Success"
+    Write-StepLog "Novel-OS Claude Code installation complete!" -Level "Success"
     Write-Host ""
-    Write-StepLog "📍 Files installed to:" -Level "Info"
+    Write-StepLog "Files installed to:" -Level "Info"
     Write-StepLog "   $ClaudeCommandsPath        - Claude Code novel writing commands" -Level "Info"
     Write-StepLog "   $ClaudeAgentsPath          - Claude Code specialized writing subagents" -Level "Info"
     Write-Host ""
@@ -253,12 +253,12 @@ try {
     Write-StepLog "Write scenes and chapters with:" -Level "Info"
     Write-StepLog "  /write-scenes" -Level "Success"
     Write-Host ""
-    Write-StepLog "Happy novel writing with AI assistance! 📚✨" -Level "Success"
+    Write-StepLog "Happy novel writing with AI assistance!" -Level "Success"
     Write-Host ""
 }
 catch {
     Write-Progress -Activity "Installing Novel-OS for Claude Code" -Completed
-    Write-StepLog "❌ Installation failed: $($_.Exception.Message)" -Level "Error"
+    Write-StepLog "Installation failed: $($_.Exception.Message)" -Level "Error"
     Write-StepLog "Please check your internet connection and try again." -Level "Info"
     exit 1
 }

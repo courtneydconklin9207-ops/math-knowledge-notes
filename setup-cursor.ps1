@@ -56,10 +56,10 @@ function Write-StepLog {
     }
     
     $icons = @{
-        "Info" = "📁"
-        "Success" = "✓"
-        "Warning" = "⚠️"
-        "Error" = "❌"
+        "Info" = "[INFO]"
+        "Success" = "[OK]"
+        "Warning" = "[WARN]"
+        "Error" = "[ERROR]"
     }
     
     Write-Host "$($icons[$Level]) $Message" -ForegroundColor $colors[$Level]
@@ -133,7 +133,7 @@ alwaysApply: false
         Write-StepLog "$targetFile" -Level "Success"
         return $true
     } else {
-        Write-StepLog "❌ Failed to download $CommandName.md" -Level "Error"
+        Write-StepLog "Failed to download $CommandName.md" -Level "Error"
         return $false
     }
 }
@@ -153,10 +153,10 @@ function Test-CursorInstallation {
     }
     
     if ($missingFiles.Count -eq 0) {
-        Write-StepLog "✅ All Cursor files verified successfully!" -Level "Success"
+        Write-StepLog "All Cursor files verified successfully!" -Level "Success"
         return $true
     } else {
-        Write-StepLog "❌ Missing files detected:" -Level "Error"
+        Write-StepLog "Missing files detected:" -Level "Error"
         foreach ($file in $missingFiles) {
             Write-StepLog "   Missing: $file" -Level "Error"
         }
@@ -166,7 +166,7 @@ function Test-CursorInstallation {
 
 # Main installation process
 try {
-    Write-Host "📚 Novel-OS Cursor Setup for Windows (PowerShell)" -ForegroundColor Cyan
+    Write-Host "Novel-OS Cursor Setup for Windows (PowerShell)" -ForegroundColor Cyan
     Write-Host "================================================" -ForegroundColor Cyan
     Write-Host ""
 
@@ -174,7 +174,7 @@ try {
     Update-Progress "Checking Novel-OS base installation"
     
     if (-not (Test-Path (Join-Path $NovelOSPath "instructions")) -or -not (Test-Path (Join-Path $NovelOSPath "standards"))) {
-        Write-StepLog "⚠️  Novel-OS base installation not found!" -Level "Error"
+        Write-StepLog "Novel-OS base installation not found!" -Level "Error"
         Write-Host ""
         Write-StepLog "Please install the Novel-OS base installation first:" -Level "Info"
         Write-Host ""
@@ -193,7 +193,7 @@ try {
     # Create .cursor/rules directory
     Write-Host ""
     Update-Progress "Creating .cursor\rules directory"
-    Write-StepLog "📁 Creating .cursor\rules directory..." -Level "Info"
+    Write-StepLog "Creating .cursor\rules directory..." -Level "Info"
     
     if (-not (Test-Path $CursorRulesPath)) {
         New-Item -Path $CursorRulesPath -ItemType Directory -Force | Out-Null
@@ -201,7 +201,7 @@ try {
 
     # Download and set up Cursor command files
     Write-Host ""
-    Write-StepLog "📥 Downloading and setting up Cursor command files..." -Level "Info"
+    Write-StepLog "Downloading and setting up Cursor command files..." -Level "Info"
     
     $commands = @("plan-novel", "create-outline", "write-scenes", "analyze-manuscript")
     foreach ($cmd in $commands) {
@@ -221,9 +221,9 @@ try {
     
     # Success message
     Write-Host ""
-    Write-StepLog "✅ Novel-OS Cursor setup complete!" -Level "Success"
+    Write-StepLog "Novel-OS Cursor setup complete!" -Level "Success"
     Write-Host ""
-    Write-StepLog "📍 Files installed to:" -Level "Info"
+    Write-StepLog "Files installed to:" -Level "Info"
     Write-StepLog "   $CursorRulesPath             - Cursor novel writing command rules" -Level "Info"
     Write-Host ""
     Write-StepLog "Next steps:" -Level "Info"
@@ -234,12 +234,12 @@ try {
     Write-StepLog "  @create-outline    - Create a story outline (or simply ask 'what's next?')" -Level "Success"
     Write-StepLog "  @write-scenes      - Write scenes and chapters" -Level "Success"
     Write-Host ""
-    Write-StepLog "Happy novel writing with AI assistance! 📚✨" -Level "Success"
+    Write-StepLog "Happy novel writing with AI assistance!" -Level "Success"
     Write-Host ""
 }
 catch {
     Write-Progress -Activity "Installing Novel-OS for Cursor" -Completed
-    Write-StepLog "❌ Installation failed: $($_.Exception.Message)" -Level "Error"
+    Write-StepLog "Installation failed: $($_.Exception.Message)" -Level "Error"
     Write-StepLog "Please check your internet connection and try again." -Level "Info"
     exit 1
 }
