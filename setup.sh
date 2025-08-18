@@ -43,7 +43,7 @@ echo "========================"
 echo ""
 
 # Base URL for raw GitHub content
-BASE_URL="https://raw.githubusercontent.com/forsonny/book-os/main/Novel-OS"
+BASE_URL="https://raw.githubusercontent.com/forsonny/book-os/main/"
 
 # Create directories
 echo "📁 Creating directories..."
@@ -248,10 +248,10 @@ echo ""
 echo "2. Install commands for your AI writing assistant(s):"
 echo ""
 echo "   - Using Claude Code? Install the Claude Code commands with:"
-echo "     curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/Novel-OS/setup-claude-code.sh | bash"
+echo "     curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.sh | bash"
 echo ""
 echo "   - Using Cursor? Install the Cursor commands with:"
-echo "     curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/Novel-OS/setup-cursor.sh | bash"
+echo "     curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.sh | bash"
 echo ""
 echo "   - Using something else? See instructions in the Novel-OS README"
 echo ""
