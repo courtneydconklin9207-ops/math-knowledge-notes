@@ -5,7 +5,7 @@
 
 # Check for Windows environment
 if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" || "$OS" == "Windows_NT" ]]; then
-    echo "⚠️  Windows detected!"
+    echo "[WARN] Windows detected!"
     echo ""
     echo "For Windows users, please use the Windows batch file instead:"
     echo "  setup-claude-code.bat"
@@ -18,13 +18,13 @@ fi
 
 set -e  # Exit on error
 
-echo "📚 Novel-OS Claude Code Setup"
-echo "============================="
+echo "[INFO] Novel-OS Claude Code Setup"
+echo "=================================="
 echo ""
 
 # Check if Novel-OS base installation is present
 if [ ! -d "$HOME/.novel-os/instructions" ] || [ ! -d "$HOME/.novel-os/standards" ]; then
-    echo "⚠️  Novel-OS base installation not found!"
+    echo "[WARN] Novel-OS base installation not found!"
     echo ""
     echo "Please install the Novel-OS base installation first:"
     echo ""
@@ -70,7 +70,7 @@ detect_agent_os() {
 # Function to configure CLAUDE.md
 configure_claude_md() {
     echo ""
-    echo "⚙️  Configuring Claude Code for Novel-OS..."
+    echo "[INFO] Configuring Claude Code for Novel-OS..."
     
     local claude_config="$HOME/.claude/CLAUDE.md"
     
@@ -79,36 +79,36 @@ configure_claude_md() {
         # Backup existing file
         local backup_file="$claude_config.backup-$(date +%Y%m%d-%H%M%S)"
         cp "$claude_config" "$backup_file"
-        echo "  ⚠️  Backed up existing CLAUDE.md to $(basename "$backup_file")"
+        echo "  [WARN] Backed up existing CLAUDE.md to $(basename "$backup_file")"
         
         # Check if it already contains Novel-OS configuration
         if grep -q "Novel-OS.*Creative Writing" "$claude_config" && grep -q "/plan-novel.*novel planning" "$claude_config"; then
-            echo "  ✓ CLAUDE.md already contains Novel-OS configuration - skipping"
+            echo "  [OK] CLAUDE.md already contains Novel-OS configuration - skipping"
             return 0
         fi
     fi
     
     # Detect if Agent-OS is installed
     if detect_agent_os; then
-        echo "  ℹ️  Agent-OS detected - using combined Novel-OS + Agent-OS template"
+        echo "  [INFO] Agent-OS detected - using combined Novel-OS + Agent-OS template"
         local template_url="${BASE_URL}claude-code/CLAUDE.md.template"
     else
-        echo "  ℹ️  No Agent-OS found - using Novel-OS-only template"
+        echo "  [INFO] No Agent-OS found - using Novel-OS-only template"
         local template_url="${BASE_URL}claude-code/CLAUDE-novel-only.md.template"
     fi
     
     # Download the appropriate CLAUDE.md template
     if curl -s -o "$claude_config" "$template_url"; then
-        echo "  ✓ CLAUDE.md configured successfully"
+        echo "  [OK] CLAUDE.md configured successfully"
         return 0
     else
-        echo "  ❌ Failed to download CLAUDE.md template"
+        echo "  [ERROR] Failed to download CLAUDE.md template"
         return 1
     fi
 }
 
 # Create directories
-echo "📁 Creating directories..."
+echo "[INFO] Creating directories..."
 mkdir -p "$HOME/.claude/commands"
 mkdir -p "$HOME/.claude/agents"
 
@@ -117,38 +117,107 @@ configure_claude_md
 
 # Download command files for Claude Code
 echo ""
-echo "📥 Downloading Claude Code command files to ~/.claude/commands/"
+echo "[INFO] Downloading Claude Code command files to ~/.claude/commands/"
 
 # Commands
 for cmd in plan-novel create-outline write-scenes analyze-manuscript; do
     if [ -f "$HOME/.claude/commands/${cmd}.md" ]; then
-        echo "  ⚠️  ~/.claude/commands/${cmd}.md already exists - skipping"
+        echo "  [WARN] ~/.claude/commands/${cmd}.md already exists - skipping"
     else
         curl -s -o "$HOME/.claude/commands/${cmd}.md" "${BASE_URL}/commands/${cmd}.md"
-        echo "  ✓ ~/.claude/commands/${cmd}.md"
+        echo "  [OK] ~/.claude/commands/${cmd}.md"
     fi
 done
 
 # Download Claude Code agents
 echo ""
-echo "📥 Downloading Claude Code subagents to ~/.claude/agents/"
+echo "[INFO] Downloading Claude Code subagents to ~/.claude/agents/"
 
 # List of agent files to download
 agents=("prose-reviewer" "context-researcher" "writing-workflow" "manuscript-creator" "date-checker" "continuity-checker")
 
 for agent in "${agents[@]}"; do
     if [ -f "$HOME/.claude/agents/${agent}.md" ]; then
-        echo "  ⚠️  ~/.claude/agents/${agent}.md already exists - skipping"
+        echo "  [WARN] ~/.claude/agents/${agent}.md already exists - skipping"
     else
         curl -s -o "$HOME/.claude/agents/${agent}.md" "${BASE_URL}/claude-code/agents/${agent}.md"
-        echo "  ✓ ~/.claude/agents/${agent}.md"
+        echo "  [OK] ~/.claude/agents/${agent}.md"
     fi
 done
 
+# Function to verify installation
+verify_installation() {
+    echo ""
+    echo "[INFO] Verifying installation..."
+    
+    local missing_files=()
+    local claude_config="$HOME/.claude/CLAUDE.md"
+    
+    # Check CLAUDE.md configuration
+    if [ ! -f "$claude_config" ]; then
+        missing_files+=("CLAUDE.md configuration")
+    else
+        # Verify it contains Novel-OS configuration
+        if ! grep -q "Novel-OS.*Creative Writing" "$claude_config" || ! grep -q "/plan-novel.*novel" "$claude_config"; then
+            missing_files+=("CLAUDE.md (missing Novel-OS configuration)")
+        else
+            # Check if Agent-OS is present and verify template type matches
+            if detect_agent_os; then
+                has_agent_os=true
+            else
+                has_agent_os=false
+            fi
+            
+            if grep -q "Agent-OS.*Software Development" "$claude_config" && grep -q "/create-spec.*feature" "$claude_config"; then
+                has_agent_os_config=true
+            else
+                has_agent_os_config=false
+            fi
+            
+            if [ "$has_agent_os" = true ] && [ "$has_agent_os_config" = false ]; then
+                echo "  [WARN] Agent-OS detected but CLAUDE.md uses Novel-OS-only template"
+                echo "  [INFO] Consider re-running setup to upgrade to combined template"
+            elif [ "$has_agent_os" = false ] && [ "$has_agent_os_config" = true ]; then
+                echo "  [INFO] CLAUDE.md includes Agent-OS configuration but Agent-OS not installed"
+            fi
+        fi
+    fi
+    
+    # Check command files
+    local commands=("plan-novel" "create-outline" "write-scenes" "analyze-manuscript")
+    for cmd in "${commands[@]}"; do
+        if [ ! -f "$HOME/.claude/commands/${cmd}.md" ]; then
+            missing_files+=("commands/${cmd}.md")
+        fi
+    done
+    
+    # Check agent files
+    local agents=("prose-reviewer" "context-researcher" "writing-workflow" "manuscript-creator" "date-checker" "continuity-checker")
+    for agent in "${agents[@]}"; do
+        if [ ! -f "$HOME/.claude/agents/${agent}.md" ]; then
+            missing_files+=("agents/${agent}.md")
+        fi
+    done
+    
+    if [ ${#missing_files[@]} -eq 0 ]; then
+        echo "  [OK] All Claude Code files verified successfully!"
+        return 0
+    else
+        echo "  [ERROR] Missing files detected:"
+        for file in "${missing_files[@]}"; do
+            echo "     Missing: $file"
+        done
+        return 1
+    fi
+}
+
+# Verify installation
+verify_installation
+
 echo ""
-echo "✅ Novel-OS Claude Code installation complete!"
+echo "[OK] Novel-OS Claude Code installation complete!"
 echo ""
-echo "📍 Files installed to:"
+echo "[INFO] Files installed to:"
 echo "   ~/.claude/CLAUDE.md        - Claude Code configuration (Novel-OS + Agent-OS)"
 echo "   ~/.claude/commands/        - Claude Code novel writing commands"
 echo "   ~/.claude/agents/          - Claude Code specialized writing subagents"
@@ -167,5 +236,5 @@ echo ""
 echo "Write scenes and chapters with:"
 echo "  /write-scenes"
 echo ""
-echo "Happy novel writing with AI assistance! 📚✨"
+echo "Happy novel writing with AI assistance!"
 echo ""

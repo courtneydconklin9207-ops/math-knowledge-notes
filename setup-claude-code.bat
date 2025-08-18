@@ -135,6 +135,88 @@ for %%a in (%agents%) do (
     )
 )
 
+REM Function to verify installation
+:verify_installation
+echo.
+echo [INFO] Verifying installation...
+
+set MISSING_FILES=0
+set CLAUDE_CONFIG=%USERPROFILE%\.claude\CLAUDE.md
+
+REM Check CLAUDE.md configuration
+if not exist "%CLAUDE_CONFIG%" (
+    echo   [WARN] Missing: CLAUDE.md configuration
+    set /a MISSING_FILES+=1
+) else (
+    REM Verify it contains Novel-OS configuration
+    findstr /C:"Novel-OS.*Creative Writing" "%CLAUDE_CONFIG%" >nul 2>&1
+    if !ERRORLEVEL! NEQ 0 (
+        echo   [WARN] Missing: CLAUDE.md ^(missing Novel-OS configuration^)
+        set /a MISSING_FILES+=1
+    ) else (
+        findstr /C:"/plan-novel.*novel" "%CLAUDE_CONFIG%" >nul 2>&1
+        if !ERRORLEVEL! NEQ 0 (
+            echo   [WARN] Missing: CLAUDE.md ^(missing Novel-OS configuration^)
+            set /a MISSING_FILES+=1
+        ) else (
+            REM Check if Agent-OS is present and verify template type matches
+            call :detect_agent_os
+            
+            findstr /C:"Agent-OS.*Software Development" "%CLAUDE_CONFIG%" >nul 2>&1
+            if !ERRORLEVEL! == 0 (
+                findstr /C:"/create-spec.*feature" "%CLAUDE_CONFIG%" >nul 2>&1
+                if !ERRORLEVEL! == 0 (
+                    set HAS_AGENT_OS_CONFIG=1
+                ) else (
+                    set HAS_AGENT_OS_CONFIG=0
+                )
+            ) else (
+                set HAS_AGENT_OS_CONFIG=0
+            )
+            
+            if !AGENT_OS_FOUND! == 1 (
+                if !HAS_AGENT_OS_CONFIG! == 0 (
+                    echo   [WARN] Agent-OS detected but CLAUDE.md uses Novel-OS-only template
+                    echo   [INFO] Consider re-running setup to upgrade to combined template
+                )
+            ) else (
+                if !HAS_AGENT_OS_CONFIG! == 1 (
+                    echo   [INFO] CLAUDE.md includes Agent-OS configuration but Agent-OS not installed
+                )
+            )
+        )
+    )
+)
+
+REM Check command files
+set commands=plan-novel create-outline write-scenes analyze-manuscript
+for %%c in (%commands%) do (
+    if not exist "%USERPROFILE%\.claude\commands\%%c.md" (
+        echo   [WARN] Missing: commands\%%c.md
+        set /a MISSING_FILES+=1
+    )
+)
+
+REM Check agent files
+set agents=prose-reviewer context-researcher writing-workflow manuscript-creator date-checker continuity-checker
+for %%a in (%agents%) do (
+    if not exist "%USERPROFILE%\.claude\agents\%%a.md" (
+        echo   [WARN] Missing: agents\%%a.md
+        set /a MISSING_FILES+=1
+    )
+)
+
+if !MISSING_FILES! == 0 (
+    echo   [OK] All Claude Code files verified successfully!
+) else (
+    echo   [WARN] Found !MISSING_FILES! missing file^(s^)
+)
+
+goto :eof
+
+REM Verify installation
+call :verify_installation
+
 echo.
 echo [OK] Novel-OS Claude Code installation complete!
 echo.
