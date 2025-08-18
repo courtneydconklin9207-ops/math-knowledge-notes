@@ -5,20 +5,68 @@
 ### For New Novel Projects
 
 1. **Install Novel-OS**:
+   
+   **Unix/Linux/macOS**:
    ```bash
    curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/Novel-OS/setup.sh | bash
+   ```
+   
+   **Windows**:
+   
+   *PowerShell (Recommended):*
+   ```powershell
+   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/setup.ps1" -OutFile "setup.ps1"
+   .\setup.ps1
+   ```
+   
+   *Command Prompt:*
+   ```cmd
+   curl -o setup.bat https://raw.githubusercontent.com/forsonny/book-os/main/setup.bat
+   setup.bat
    ```
 
 2. **Install for your AI tool**:
    
    **Claude Code**:
+   
+   *Unix/Linux/macOS*:
    ```bash
    curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/Novel-OS/setup-claude-code.sh | bash
    ```
    
+   *Windows*:
+   
+   *PowerShell (Recommended):*
+   ```powershell
+   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.ps1" -OutFile "setup-claude-code.ps1"
+   .\setup-claude-code.ps1
+   ```
+   
+   *Command Prompt:*
+   ```cmd
+   curl -o setup-claude-code.bat https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.bat
+   setup-claude-code.bat
+   ```
+   
    **Cursor** (run from your novel project folder):
+   
+   *Unix/Linux/macOS*:
    ```bash
    curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/Novel-OS/setup-cursor.sh | bash
+   ```
+   
+   *Windows*:
+   
+   *PowerShell (Recommended):*
+   ```powershell
+   Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.ps1" -OutFile "setup-cursor.ps1"
+   .\setup-cursor.ps1
+   ```
+   
+   *Command Prompt:*
+   ```cmd
+   curl -o setup-cursor.bat https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.bat
+   setup-cursor.bat
    ```
 
 3. **Start your novel**:
@@ -159,7 +207,9 @@ I want to install Novel-OS in my existing novel project
 
 ## File Organization
 
-### Global Standards (`~/.novel-os/standards/`)
+### Global Standards 
+**Unix/Linux/macOS**: `~/.novel-os/standards/`  
+**Windows**: `%USERPROFILE%\.novel-os\standards\`
 - `writing-style.md` - Your default narrative voice and prose style
 - `narrative-techniques.md` - Story structure and character development approaches
 - `genre-guides/` - Genre-specific writing conventions and techniques
@@ -205,7 +255,9 @@ I want to install Novel-OS in my existing novel project
 ### Common Issues
 
 **AI not matching your writing style?**
-- Check `~/.novel-os/standards/writing-style.md` has specific examples
+- Check your writing style standards file has specific examples:
+  - **Unix/Linux/macOS**: `~/.novel-os/standards/writing-style.md`
+  - **Windows**: `%USERPROFILE%\.novel-os\standards\writing-style.md`
 - Add dialogue samples and prose examples to your style guide
 - Update narrative voice guidelines with clear preferences
 
@@ -245,7 +297,11 @@ Create specialized agents for your specific writing needs:
 - Character agents for complex character development
 
 ### Genre Customization
-Add new genre guides in `~/.novel-os/standards/genre-guides/`:
+Add new genre guides in your standards directory:
+- **Unix/Linux/macOS**: `~/.novel-os/standards/genre-guides/`
+- **Windows**: `%USERPROFILE%\.novel-os\standards\genre-guides\`
+
+Examples:
 - Romance writing conventions
 - Horror atmosphere techniques
 - Young adult voice guidelines

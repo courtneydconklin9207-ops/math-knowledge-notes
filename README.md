@@ -61,7 +61,9 @@ Your standards define how you write fiction. Your style. Your voice. Your techni
 - **Genre Guides** — Conventions and techniques for your chosen genres
 - **Narrative Techniques** — Your approach to character development, pacing, and structure
 
-Your standards documentation lives in `~/.novel-os/standards/...` and are referenced from every novel project. Set once, use everywhere, override as needed.
+Your standards documentation lives in your user profile and are referenced from every novel project. Set once, use everywhere, override as needed:
+- **Unix/Linux/macOS**: `~/.novel-os/standards/...`
+- **Windows**: `%USERPROFILE%\.novel-os\standards\...`
 
 ### Layer 2: Your Novel
 
@@ -92,22 +94,57 @@ Getting started with Novel-OS is a two-step process:
 
 ### 1. Base Installation
 
-Everyone starts here. Install Novel-OS with this one-liner in your terminal:
+Everyone starts here. Choose the installation method for your operating system:
+
+#### For Unix/Linux/macOS:
 
 ```bash
 curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup.sh | bash
 ```
 
-This installs the core Novel-OS framework to `~/.novel-os/` with writing standards and instruction templates.
+#### For Windows:
 
-**Important**: Customize the standards files in `~/.novel-os/standards/` to match your writing preferences after installation.
+**Option 1 - PowerShell (Recommended):**
+```powershell
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/setup.ps1" -OutFile "setup.ps1"
+.\setup.ps1
+```
+
+**Option 2 - Command Prompt:**
+```cmd
+curl -o setup.bat https://raw.githubusercontent.com/forsonny/book-os/main/setup.bat
+setup.bat
+```
+
+The PowerShell version includes enhanced error handling, progress indicators, and built-in verification.
+
+This installs the core Novel-OS framework to your user profile with writing standards and instruction templates:
+- **Unix/Linux/macOS**: `~/.novel-os/`  
+- **Windows**: `%USERPROFILE%\.novel-os\`
+
+**Important**: Customize the standards files in your Novel-OS installation to match your writing preferences after installation.
 
 ### 2. Tool-Specific Setup
 
 #### Claude Code Setup
 
+**For Unix/Linux/macOS:**
 ```bash
 curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.sh | bash
+```
+
+**For Windows:**
+
+*PowerShell (Recommended):*
+```powershell
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.ps1" -OutFile "setup-claude-code.ps1"
+.\setup-claude-code.ps1
+```
+
+*Command Prompt:*
+```cmd
+curl -o setup-claude-code.bat https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.bat
+setup-claude-code.bat
 ```
 
 This enables these commands in Claude Code:
@@ -120,8 +157,23 @@ This enables these commands in Claude Code:
 
 First, navigate to your novel project's root folder, then:
 
+**For Unix/Linux/macOS:**
 ```bash
 curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.sh | bash
+```
+
+**For Windows:**
+
+*PowerShell (Recommended):*
+```powershell
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.ps1" -OutFile "setup-cursor.ps1"
+.\setup-cursor.ps1
+```
+
+*Command Prompt:*
+```cmd
+curl -o setup-cursor.bat https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.bat
+setup-cursor.bat
 ```
 
 This enables these commands in Cursor:
@@ -130,15 +182,45 @@ This enables these commands in Cursor:
 - `@write-scenes`
 - `@analyze-manuscript`
 
+### Verify Your Installation
+
+After installation, verify everything is working correctly:
+
+**Unix/Linux/macOS:**
+```bash
+# Basic verification (if available)
+ls ~/.novel-os/
+```
+
+**Windows:**
+
+*PowerShell (Recommended):*
+```powershell
+.\verify-installation.ps1
+```
+
+*Command Prompt:*
+```cmd
+verify-installation.bat
+```
+
+The verification script checks all installed files, validates directory structure, and provides troubleshooting guidance if issues are found.
+
 ## Using Novel-OS
 
 ### Setting Your Writing Standards
 
 Before starting any novel, customize your global writing standards:
 
+**Unix/Linux/macOS:**
 - Edit your writing style: `~/.novel-os/standards/writing-style.md`
 - Edit narrative techniques: `~/.novel-os/standards/narrative-techniques.md`
 - Edit genre guides: `~/.novel-os/standards/genre-guides/[genre]-style.md`
+
+**Windows:**
+- Edit your writing style: `%USERPROFILE%\.novel-os\standards\writing-style.md`
+- Edit narrative techniques: `%USERPROFILE%\.novel-os\standards\narrative-techniques.md`
+- Edit genre guides: `%USERPROFILE%\.novel-os\standards\genre-guides\[genre]-style.md`
 
 💡 Pro tip: Be specific about your preferences! The more detailed your standards, the more consistent your AI's writing assistance.
 
@@ -274,6 +356,7 @@ Your AI agent reads the writing tasks and picks up exactly where you stopped.
 
 After installation, you'll have:
 
+**Unix/Linux/macOS:**
 ```plaintext
 ~/.novel-os/
 ├── standards/
@@ -284,6 +367,24 @@ After installation, you'll have:
 │       ├── mystery-thriller.md
 │       └── fantasy-sci-fi.md
 └── instructions/
+    ├── plan-novel.md              # AI instructions to initialize a novel
+    ├── create-outline.md          # AI instructions to plan stories
+    ├── write-scenes.md            # AI instructions to coordinate writing sessions
+    ├── write-scene.md             # AI instructions to write individual scenes
+    └── analyze-manuscript.md      # AI instructions to work with existing novels
+```
+
+**Windows:**
+```plaintext
+%USERPROFILE%\.novel-os\
+├── standards\
+│   ├── writing-style.md           # Your narrative voice and prose style
+│   ├── narrative-techniques.md    # Story structure and character development
+│   └── genre-guides\              # Genre-specific writing conventions
+│       ├── literary-fiction.md
+│       ├── mystery-thriller.md
+│       └── fantasy-sci-fi.md
+└── instructions\
     ├── plan-novel.md              # AI instructions to initialize a novel
     ├── create-outline.md          # AI instructions to plan stories
     ├── write-scenes.md            # AI instructions to coordinate writing sessions

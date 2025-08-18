@@ -3,6 +3,19 @@
 # Novel-OS Claude Code Setup Script
 # This script installs Novel-OS commands for Claude Code
 
+# Check for Windows environment
+if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" || "$OS" == "Windows_NT" ]]; then
+    echo "⚠️  Windows detected!"
+    echo ""
+    echo "For Windows users, please use the Windows batch file instead:"
+    echo "  setup-claude-code.bat"
+    echo ""
+    echo "The batch file provides the same functionality but is optimized for Windows."
+    echo "You can find setup-claude-code.bat in the same directory as this script."
+    echo ""
+    exit 1
+fi
+
 set -e  # Exit on error
 
 echo "📚 Novel-OS Claude Code Setup"

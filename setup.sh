@@ -3,6 +3,19 @@
 # Novel-OS Setup Script
 # This script installs Novel-OS files to your system
 
+# Check for Windows environment
+if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" || "$OS" == "Windows_NT" ]]; then
+    echo "⚠️  Windows detected!"
+    echo ""
+    echo "For Windows users, please use the Windows batch file instead:"
+    echo "  setup.bat"
+    echo ""
+    echo "The batch file provides the same functionality but is optimized for Windows."
+    echo "You can find setup.bat in the same directory as this script."
+    echo ""
+    exit 1
+fi
+
 set -e  # Exit on error
 
 # Initialize flags
