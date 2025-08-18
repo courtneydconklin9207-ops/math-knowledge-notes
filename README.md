@@ -95,7 +95,7 @@ Getting started with Novel-OS is a two-step process:
 Everyone starts here. Install Novel-OS with this one-liner in your terminal:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/Novel-OS/setup.sh | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup.sh | bash
 ```
 
 This installs the core Novel-OS framework to `~/.novel-os/` with writing standards and instruction templates.
@@ -107,7 +107,7 @@ This installs the core Novel-OS framework to `~/.novel-os/` with writing standar
 #### Claude Code Setup
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/Novel-OS/setup-claude-code.sh | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.sh | bash
 ```
 
 This enables these commands in Claude Code:
@@ -121,7 +121,7 @@ This enables these commands in Claude Code:
 First, navigate to your novel project's root folder, then:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/Novel-OS/setup-cursor.sh | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.sh | bash
 ```
 
 This enables these commands in Cursor:
