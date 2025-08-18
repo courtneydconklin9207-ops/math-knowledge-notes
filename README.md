@@ -193,7 +193,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/
 
 **macOS/Linux:**
 ```bash
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.sh | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.sh | sed 's/\r$//' | bash
 ```
 
 </td>
@@ -552,5 +552,6 @@ your-novel-project/
 **Transform your AI into the writing partner you've always wanted**
 
 </div>
+
 
 
