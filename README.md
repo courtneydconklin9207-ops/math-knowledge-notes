@@ -159,7 +159,7 @@ setup.bat
 
 **macOS/Linux:**
 ```bash
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.sh | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.sh | sed 's/\r$//' | bash
 ```
 
 </td>
@@ -552,4 +552,5 @@ your-novel-project/
 **Transform your AI into the writing partner you've always wanted**
 
 </div>
+
 
