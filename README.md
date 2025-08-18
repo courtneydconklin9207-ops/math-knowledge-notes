@@ -121,7 +121,7 @@ graph TD
 #### **macOS/Linux**
 ```bash
 # One-line install
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup.sh | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup.sh | sed 's/\r$//' | bash
 ```
 
 </td>
@@ -146,7 +146,7 @@ setup.bat
 #### **WSL (Windows Subsystem for Linux)**
 ```bash
 # WSL-optimized install
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-wsl.sh | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-wsl.sh | sed 's/\r$//' | bash
 ```
 
 > **🐧 WSL Features:**
@@ -176,7 +176,7 @@ curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-wsl.sh |
 
 **macOS/Linux:**
 ```bash
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.sh | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.sh | sed 's/\r$//' | bash
 ```
 
 </td>
@@ -195,7 +195,7 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/
 **WSL:**
 ```bash
 # WSL-optimized
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code-wsl.sh | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code-wsl.sh | sed 's/\r$//' | bash
 ```
 
 </td>
@@ -219,7 +219,7 @@ curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-c
 
 **macOS/Linux:**
 ```bash
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.sh | bash
+curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.sh | sed 's/\r$//' | bash
 ```
 
 </td>
@@ -589,3 +589,4 @@ your-novel-project/
 **Transform your AI into the writing partner you've always wanted**
 
 </div>
+
