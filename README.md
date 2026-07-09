@@ -1,602 +1,291 @@
-# Novel-OS
+# 三部曲小说创作工作台
 
-<div align="center">
+这是一个纯前端、无依赖的长篇三部曲小说创作地图。它只提供页面结构、数据结构和基础交互，不预置任何人物、剧情、世界观、设定或正文示例。所有默认内容都保持空白，适合从零搭建自己的三部曲创作工程。
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20WSL-lightgrey.svg)
-![AI Tools](https://img.shields.io/badge/AI%20Tools-Claude%20Code%20%7C%20Cursor-green.svg)
-![Version](https://img.shields.io/badge/version-1.0.0-orange.svg)
+## 技术说明
 
-</div>
+- 只使用 HTML、CSS、JavaScript。
+- 不使用 React、Vue、Node、后端、数据库、外部依赖或 CDN。
+- 数据保存在浏览器 `localStorage` 中。
+- 支持保存、导出 JSON、导入 JSON、导出 Markdown。
+- 手机浏览器优先，桌面端也可正常使用。
 
-> **Transform AI from confused assistant to trusted writing partner**
+## 文件结构
 
-Novel-OS is a structured workflow system that gives AI the context it needs to help you write compelling fiction—consistently and efficiently. Stop wrestling with inconsistent prose and lost plot threads. Start writing novels that sound like you.
-
-<div align="center">
-
-**Works With Any AI Tool** | **Any Genre or Length** | **Your Voice, Your Way**
-
-</div>
-
----
-
-## Why Authors Choose Novel-OS
-
-<table>
-<tr>
-<td width="33%">
-
-### **Complete Creative Context**
-Unlike basic AI setups, Novel-OS provides three layers of context:
-- **Standards** - Your writing style & techniques
-- **Novel** - Story premise & creative decisions  
-- **Manuscripts** - Detailed outlines & tasks
-
-*Result: AI writes prose that sounds like YOU*
-
-</td>
-<td width="33%">
-
-### **Structured Writing Process**
-Replaces random prompting with proven workflows:
-- Comprehensive story outlines
-- Manageable scenes & writing tasks
-- Character consistency tracking
-- Progress milestone management
-
-*Result: Complete novels faster with consistent quality*
-
-</td>
-<td width="33%">
-
-### **Your Voice, Your Way**
-Completely customizable to your process:
-- Define your unique writing style
-- Create genre-specific guidelines
-- Adapt every workflow
-- Works with any AI tool
-
-*Result: AI partner that thinks YOUR way*
-
-</td>
-</tr>
-</table>
-
-## How Novel-OS Works: Three Layers of Context
-
-> Novel-OS works like briefing a human writing partner—each layer builds complete understanding of your creative process.
-
-```mermaid
-graph TD
-    A[Layer 1: Standards] --> B[Layer 2: Novel]
-    B --> C[Layer 3: Manuscripts]
-    C --> D[AI writes in YOUR voice]
+```text
+index.html   # 页面结构
+style.css    # 手机优先的卡片式样式
+script.js    # 数据模型、localStorage、导入导出和页面交互
+README.md    # 使用说明
 ```
 
-### **Layer 1: Writing Standards** 
-*Set once, use everywhere*
+## 1. 这个网页是干什么的
 
-| Component | Purpose | Location |
-|-----------|---------|----------|
-| **Writing Style** | Narrative voice, POV, prose style | `~/.novel-os/standards/` |
-| **Genre Guides** | Genre conventions & techniques | `standards/genre-guides/` |
-| **Narrative Techniques** | Character development, pacing | `standards/narrative-techniques.md` |
+这个网页是一个“三部曲创作地图”，用于把长篇小说拆成三层：
 
-### **Layer 2: Your Novel**
-*Project-specific creative vision*
+1. 三部曲总览：只看第一部、第二部、第三部的整体目标和进度。
+2. 单部节点地图：把某一部拆成从左到右排列的关键节点。
+3. 节点创作页：在单个节点里填写骨架、人物行动、场景、正文草稿、伏笔和审稿记录。
 
-- **Premise** — What you're writing and why it matters
-- **Writing Plan** — Story phases and completion targets  
-- **Decisions** — Key creative choices with rationale
-- **Novel Style** — Voice specific to this story
+它不是后台管理系统，也不是小说内容生成器。它只是一张可以填写、保存、备份和导出的空白创作地图。
 
-*Location: `.novel-os/novel/`*
+## 2. 首页三部曲看板怎么用
 
-### **Layer 3: Manuscripts**
-*Detailed writing roadmap*
+打开 `index.html` 后，首页会显示三列大卡片：
 
-- **Story Outline** — Plot structure and character arcs
-- **Character Profiles** — Development and relationships
-- **Writing Tasks** — Scene-by-scene objectives
+- 第一部
+- 第二部
+- 第三部
 
-*Location: `.novel-os/manuscripts/[date-story]/`*
+每一部卡片包含这些空字段：
 
----
+- 部名
+- 一句话目标
+- 核心冲突
+- 当前阶段
+- 节点数量
+- 完成进度
+- 进入本部按钮
 
-**The Result:** Your AI has everything needed—*how you write*, *what you're writing*, and *what to write next*.
+使用方式：
 
-## Installation
+1. 在每一部卡片里填写部名、目标、冲突和当前阶段。
+2. 点击“进入本部”进入该部的节点地图。
+3. 节点数量和完成进度会根据该部节点自动计算。
 
-<div align="center">
+## 3. 单部节点地图怎么用
 
-### Choose Your Installation Method
+单部页面是横向排列的节点地图，适合把一部小说拆成关键流程节点。
 
-</div>
+每个节点卡片包含：
 
-<table>
-<tr>
-<td width="33%">
+- 节点编号
+- 节点名称
+- 节点类型
+- 节点目标
+- 核心冲突
+- 参与人物
+- 节点状态
+- 进入节点按钮
 
-#### **macOS/Linux**
-```bash
-# One-line install
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup.sh | sed 's/\r$//' | bash
+节点类型可选：
+
+- 开端危机
+- 主动选择
+- 中段升级
+- 最低谷
+- 高潮结局
+- 自定义
+
+节点状态可选：
+
+- 未开始
+- 骨架完成
+- 细节填充中
+- 正文完成
+- 已审稿
+
+页面功能：
+
+1. 点击“新增节点”创建一个空白节点。
+2. 在节点卡片中直接编辑节点字段。
+3. 点击“前移”或“后移”调整节点排序。
+4. 点击“删除节点”删除当前节点。
+5. 使用搜索框按编号、名称、类型、目标、冲突、参与人物或状态搜索节点。
+6. 点击“进入节点”进入节点创作页。
+
+## 4. 节点创作页怎么用
+
+节点创作页是手机输入优先的长表单，只提供空白结构，不生成任何小说内容。
+
+页面分为以下区域：
+
+### A. 节点骨架
+
+- 节点目标
+- 剧情摘要
+- 核心冲突
+- 主角选择
+- 结果
+- 对下一节点的推动
+
+### B. 人物行动
+
+每条人物行动包含：
+
+- 人物
+- 此节点目标
+- 做了什么
+- 得到了什么
+- 失去了什么
+- 是否推动人物弧光
+
+### C. 场景列表
+
+每个场景包含：
+
+- 场景编号
+- 场景地点
+- 出场人物
+- 场景目标
+- 冲突
+- 选择
+- 后果
+- 伏笔
+
+### D. 正文草稿
+
+- 本节点正文
+- 关键对白
+- 氛围描写
+- 下一节点钩子
+
+### E. 伏笔与回收
+
+- 伏笔内容
+- 埋设位置
+- 回收位置
+- 状态：未回收 / 部分回收 / 已回收
+- 关联人物
+- 关联节点
+
+### F. 审稿检查
+
+- 是否服务本部目标
+- 是否服务三部曲终局
+- 人物行动是否合理
+- 是否有强推剧情
+- 是否解释太多
+- 伏笔是否记录
+- 修改建议
+
+### G. 审稿记录
+
+- 问题类型
+- 具体问题
+- 修改建议
+- 是否已解决
+
+## 5. 创作库怎么用
+
+首页顶部有一个小按钮“创作库”。创作库不是首页主体，只是一个资料入口。
+
+当前创作库包含这些空白骨架：
+
+- 写作标准
+- 三部曲总纲
+- 人物库
+- 世界观
+- 组织关系
+- 历史年表
+- 灵感碎片
+- 创作决策记录
+
+使用方式：
+
+1. 点击顶部“创作库”。
+2. 在对应区域新增空条目或填写文本。
+3. 所有输入都会保存到同一个小说工程数据对象中。
+
+## 6. 怎么导出 JSON 备份
+
+1. 点击页面顶部的“导出 JSON”。
+2. 浏览器会下载 `trilogy-workbench.json`。
+3. 这个文件包含整个小说工程的数据，适合作为完整备份。
+
+建议定期导出 JSON，尤其是在手机浏览器中使用时。
+
+## 7. 怎么导入 JSON
+
+1. 点击页面顶部的“导入 JSON”。
+2. 选择之前导出的 `trilogy-workbench.json`。
+3. 页面会读取 JSON，并覆盖当前浏览器中的工作台数据。
+
+导入前建议先导出当前 JSON 作为备份。
+
+## 8. 怎么导出 Markdown
+
+1. 点击页面顶部的“导出 Markdown”。
+2. 浏览器会下载 `trilogy-workbench.md`。
+3. Markdown 会按照三部曲、节点、节点骨架、人物行动、场景列表、正文草稿、伏笔与回收、审稿记录输出。
+
+即使内容为空，也会保留结构，方便后续复制到其他写作软件。
+
+## 9. 怎么用 GitHub Pages 发布
+
+1. 把 `index.html`、`style.css`、`script.js`、`README.md` 推送到 GitHub 仓库。
+2. 打开 GitHub 仓库页面。
+3. 进入 `Settings`。
+4. 进入 `Pages`。
+5. 在 `Build and deployment` 中选择 `Deploy from a branch`。
+6. Branch 选择你的主分支，例如 `main`。
+7. Folder 选择 `/root`。
+8. 保存后等待 GitHub Pages 部署完成。
+9. 打开 GitHub 提供的网址，即可在手机或电脑浏览器中使用。
+
+## 数据结构概览
+
+工作台使用一个统一对象保存整个小说工程：
+
+```json
+{
+  "projectTitle": "三部曲小说工作台",
+  "standards": {},
+  "library": {
+    "characters": [],
+    "worldbuilding": [],
+    "organizations": [],
+    "timeline": [],
+    "ideas": [],
+    "decisions": []
+  },
+  "trilogy": [
+    {
+      "id": "part1",
+      "title": "第一部",
+      "oneLineGoal": "",
+      "coreConflict": "",
+      "currentStage": "",
+      "nodes": []
+    },
+    {
+      "id": "part2",
+      "title": "第二部",
+      "oneLineGoal": "",
+      "coreConflict": "",
+      "currentStage": "",
+      "nodes": []
+    },
+    {
+      "id": "part3",
+      "title": "第三部",
+      "oneLineGoal": "",
+      "coreConflict": "",
+      "currentStage": "",
+      "nodes": []
+    }
+  ]
+}
 ```
 
-</td>
-<td width="33%">
+每个节点至少包含：
 
-#### **Windows**
-```powershell
-# PowerShell (Recommended)
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/setup.ps1" -OutFile "setup.ps1"
-.\setup.ps1
+```json
+{
+  "id": "",
+  "title": "",
+  "type": "",
+  "goal": "",
+  "summary": "",
+  "conflict": "",
+  "protagonistChoice": "",
+  "result": "",
+  "nextPush": "",
+  "characters": [],
+  "scenes": [],
+  "draft": "",
+  "foreshadowing": [],
+  "reviews": [],
+  "checks": {}
+}
 ```
-
-```cmd
-# Command Prompt Alternative
-curl -o setup.bat https://raw.githubusercontent.com/forsonny/book-os/main/setup.bat
-setup.bat
-```
-
-</td>
-<td width="33%">
-
-#### **WSL (Windows Subsystem for Linux)**
-```bash
-# WSL-optimized install
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-wsl.sh | sed 's/\r$//' | bash
-```
-
-> **🐧 WSL Features:**
-> - Enhanced path handling
-> - Environment variable setup
-> - File permission optimization
-> - WSL-specific troubleshooting
-
-[**📖 WSL Guide**](book-os/README_WSL.md)
-
-</td>
-</tr>
-</table>
-
-> **What this installs:** Core Novel-OS framework to `~/.novel-os/` with writing standards and workflow templates.
-
-> **Important:** Customize the standards files after installation to match your writing preferences!
-
-### **Tool Integration Setup**
-
-<details>
-<summary><b>Claude Code Integration</b> (Click to expand)</summary>
-
-<table>
-<tr>
-<td width="33%">
-
-**macOS/Linux:**
-```bash
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.sh | sed 's/\r$//' | bash
-```
-
-</td>
-<td width="33%">
-
-**Windows:**
-```powershell
-# PowerShell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code.ps1" -OutFile "setup-claude-code.ps1"
-.\setup-claude-code.ps1
-```
-
-</td>
-<td width="33%">
-
-**WSL:**
-```bash
-# WSL-optimized
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-claude-code-wsl.sh | sed 's/\r$//' | bash
-```
-
-</td>
-</tr>
-</table>
-
-**Enables commands:** `/plan-novel` • `/create-outline` • `/write-scenes` • `/analyze-manuscript`
-
-**Installs output style:** `novel-os-assistant` - Optimizes Claude Code for novel writing workflows
-
-</details>
-
-<details>
-<summary><b>Cursor Integration</b> (Click to expand)</summary>
-
-> **First:** Navigate to your novel project's root folder
-
-<table>
-<tr>
-<td width="50%">
-
-**macOS/Linux:**
-```bash
-curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.sh | sed 's/\r$//' | bash
-```
-
-</td>
-<td width="50%">
-
-**Windows:**
-```powershell
-# PowerShell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/forsonny/book-os/main/setup-cursor.ps1" -OutFile "setup-cursor.ps1"
-.\setup-cursor.ps1
-```
-
-</td>
-</tr>
-</table>
-
-**Enables commands:** `@plan-novel` • `@create-outline` • `@write-scenes` • `@analyze-manuscript`
-
-</details>
-
-### **Verify Installation**
-
-<table>
-<tr>
-<td width="50%">
-
-**macOS/Linux:**
-```bash
-# Quick check
-ls ~/.novel-os/
-```
-
-</td>
-<td width="50%">
-
-**Windows:**
-```powershell
-# Full verification
-.\verify-installation.ps1
-```
-
-```cmd
-# Alternative
-verify-installation.bat
-```
-
-</td>
-</tr>
-</table>
-
-> **What verification checks:** File structure • Dependencies • Troubleshooting guidance
-
-## Getting Started with Novel-OS
-
-### **1. Activate Novel-OS Assistant Mode (Claude Code)**
-
-For the best Novel-OS experience in Claude Code, switch to the specialized writing output style:
-
-```plaintext
-/output-style novel-os-assistant
-```
-
-This transforms Claude Code into a creative writing specialist optimized for Novel-OS workflows.
-
-### **2. Customize Your Writing Standards**
-> **Pro tip:** The more specific your standards, the more consistent your AI assistance!
-
-<table>
-<tr>
-<td width="50%">
-
-**macOS/Linux:**
-- Writing style: `~/.novel-os/standards/writing-style.md`
-- Techniques: `~/.novel-os/standards/narrative-techniques.md`  
-- Genre guides: `~/.novel-os/standards/genre-guides/[genre].md`
-
-</td>
-<td width="50%">
-
-**Windows:**
-- Writing style: `%USERPROFILE%\.novel-os\standards\writing-style.md`
-- Techniques: `%USERPROFILE%\.novel-os\standards\narrative-techniques.md`
-- Genre guides: `%USERPROFILE%\.novel-os\standards\genre-guides\[genre].md`
-
-</td>
-</tr>
-</table>
-
-### **3. Start a New Novel**
-
-<div align="center">
-
-**Use the `/plan-novel` command**
-
-</div>
-
-```plaintext
-/plan-novel
-
-I want to write a literary fiction novel about a woman who inherits 
-her grandmother's bookshop in a small coastal town.
-
-Key themes: family legacy, small-town community, second chances
-Target readers: Adult literary fiction fans who enjoy character-driven stories  
-Writing style: Third person limited, lyrical prose, present tense
-```
-
-<details>
-<summary><b>What AI Will Create</b> (Click to see)</summary>
-
-- **Novel structure** (`.novel-os/novel/` directory)
-- **Story premise** (`premise.md` with complete vision) 
-- **Writing roadmap** (phases, milestones, targets)
-- **Creative decisions** (documented with rationale)
-- **Custom style guide** (novel-specific voice)
-
-</details>
-
-### **4. Add Novel-OS to Existing Work**
-
-<div align="center">
-
-**Use the `/analyze-manuscript` command**
-
-</div>
-
-```plaintext
-/analyze-manuscript
-
-I want to install Novel-OS into my existing mystery novel project.
-I have 3 completed chapters and detailed character notes.
-```
-
-<details>
-<summary><b>What AI Will Analyze</b> (Click to see)</summary>
-
-- **Current structure** (files, chapters, organization)
-- **Writing style** (voice, POV, genre detection)
-- **Documentation** (reflects existing content)
-- **Integration** (adds completed work to writing plan)
-
-</details>
-
-### **5. Create Detailed Outlines**
-
-<div align="center">
-
-**Use the `/create-outline` command**
-
-</div>
-
-```plaintext
-/create-outline
-
-Create a detailed outline for my 1920s Chicago mystery novel.
-Focus on the detective's investigation of a speakeasy murder.
-```
-
-<details>
-<summary><b>What Gets Created</b> (Click to see)</summary>
-
-- **Complete story outline** (plot structure & pacing)
-- **Character profiles** (arcs, relationships, development)
-- **World-building** (setting details & atmosphere)
-- **Writing tasks** (scene-by-scene breakdown)
-
-</details>
-
-### **6. Write Compelling Scenes**
-
-<div align="center">
-
-**Use the `/write-scenes` command**
-
-</div>
-
-```plaintext
-/write-scenes
-
-Write the opening scene where Detective Murphy discovers 
-the first clue hidden in the speakeasy's secret room.
-```
-
-<details>
-<summary><b>How AI Writes</b> (Click to see)</summary>
-
-- **Your exact style** (voice, tone, technique)
-- **Character consistency** (dialogue, behavior, growth)
-- **Plot advancement** (follows outline structure)
-- **Progress tracking** (updates milestones automatically)
-- **Session management** (clear start/stop points)
-
-</details>
-
-## Common Writing Workflows
-
-<table>
-<tr>
-<td width="33%">
-
-### **Quick Status Check**
-```plaintext
-What's next on the writing plan?
-```
-
-AI checks your writing plan and suggests the next scene or chapter to tackle.
-
-</td>
-<td width="33%">
-
-### **Character Development**
-```plaintext
-/create-outline
-
-Develop the relationship between 
-my protagonist and her sister
-```
-
-Creates structured character work with clear objectives.
-
-</td>
-<td width="33%">
-
-### **Continue Previous Work**
-```plaintext
-/write-scenes
-
-Continue where we left off 
-with Chapter 5
-```
-
-AI reads your tasks and picks up exactly where you stopped.
-
-</td>
-</tr>
-</table>
-
-## Best Practices for Success
-
-<table>
-<tr>
-<td width="50%">
-
-### **Writing Standards**
-- **Be specific about voice** 
-  *"Third person limited with lyrical prose"*
-- **Define character consistency**
-  *Include dialogue patterns & traits*  
-- **Set genre expectations**
-  *Clear guidelines for conventions*
-
-### **Story Planning**
-- **Review outlines carefully**
-  *Planning phase determines quality*
-- **Character development first**
-  *Strong characters drive compelling plots*
-- **Trust the structure** 
-  *Follow outline, allow discoveries*
-
-</td>
-<td width="50%">
-
-### **Writing Sessions**
-- **Focus on single scenes**
-  *Complete one scene fully first*
-- **Maintain consistency**
-  *Let AI track character details*
-- **Review and refine**
-  *Use prose review for quality*
-
-### **Know When to Revise**
-- **Outline issues** → Revise structure
-- **Character problems** → Fix in planning
-- **Plot holes** → Address in outline
-
-</td>
-</tr>
-</table>
-
-## Troubleshooting Common Issues
-
-| Problem | Solution | Location |
-|---------|----------|----------|
-| **AI not matching style** | Add specific examples to standards | `standards/writing-style.md` |
-| **Inconsistent characters** | Detail voice & behavior patterns | Character profiles |
-| **Plot off track** | Clarify goals in story outline | `manuscripts/story-outline.md` |
-| **Scenes wrong length** | Adjust structure guidelines | `standards/writing-style.md` |
-
-### WSL-Specific Issues
-
-| Problem | Quick Fix | Details |
-|---------|-----------|---------|
-| **"Novel-OS files aren't accessible"** | `source ~/.bashrc` | [WSL Troubleshooting Guide](book-os/WSL_TROUBLESHOOTING.md) |
-| **Commands not working** | Use WSL installers | `curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/setup-wsl.sh \| bash` |
-| **Path resolution errors** | Verify: `echo $HOME` | Should show `/c/Users/YourName` or `/home/YourName` |
-| **Permission issues** | Fix: `chmod -R 755 ~/.novel-os ~/.claude` | [Complete WSL Guide](book-os/README_WSL.md) |
-
-**WSL Verification:** `curl -sSL https://raw.githubusercontent.com/forsonny/book-os/main/verify-wsl-installation.sh | bash`
-
-> **Need more help?** Check the verification script or review installation steps above.
-
-## What Gets Installed
-
-<details>
-<summary><b>Global Standards Structure</b> (Click to expand)</summary>
-
-```plaintext
-~/.novel-os/ (or %USERPROFILE%\.novel-os\ on Windows)
-├── standards/
-│   ├── writing-style.md           # Your narrative voice & prose
-│   ├── narrative-techniques.md    # Story structure & development  
-│   └── genre-guides/              # Genre-specific conventions
-│       ├── literary-fiction.md
-│       ├── mystery-thriller.md
-│       └── fantasy-sci-fi.md
-└── instructions/
-    ├── plan-novel.md              # Novel initialization
-    ├── create-outline.md          # Story planning  
-    ├── write-scenes.md            # Writing coordination
-    ├── write-scene.md             # Individual scene writing
-    └── analyze-manuscript.md      # Existing novel integration
-```
-
-</details>
-
-<details>
-<summary><b>Novel Project Structure</b> (Click to expand)</summary>
-
-```plaintext
-your-novel-project/
-├── .novel-os/
-│   ├── novel/                     # Created by /plan-novel
-│   │   ├── premise.md             # Complete story vision
-│   │   ├── premise-lite.md        # AI context summary
-│   │   ├── writing-style.md       # Novel-specific style
-│   │   ├── writing-plan.md        # Phases & milestones
-│   │   └── decisions.md           # Creative decision log
-│   └── manuscripts/               # Created by /create-outline
-│       └── 2025-01-15-story-name/
-│           ├── story-outline.md   # Complete structure
-│           ├── story-outline-lite.md # AI context summary
-│           ├── sub-specs/
-│           │   ├── character-profiles.md
-│           │   └── world-building.md
-│           └── tasks.md           # Scene-by-scene plan
-└── chapters/                      # Your actual novel content
-    ├── chapter-01.md
-    ├── chapter-02.md
-    └── ...
-```
-
-</details>
-
----
-
-<div align="center">
-
-## Ready to Write Your Novel?
-
-### [Install Novel-OS](#installation) • [Activate Assistant Mode](#1-activate-novel-os-assistant-mode-claude-code) • [Start Writing](#3-start-a-new-novel)
-
----
-
-## Support Novel-OS
-
-If you find Novel-OS helpful for your writing journey, consider supporting the project:
-
-[![ko-fi](assets/support_me_on_kofi_badge_blue.webp)](https://ko-fi.com/A0A11JWH8S)
-
-Your support helps maintain and improve Novel-OS for the writing community!
-
----
-
-<sub>**Novel-OS** is adapted from Agent-OS by Brian Casel at Builder Methods</sub><br>
-<sub>Specifically designed for fiction writers who want AI assistance with creative control</sub>
-
-**Transform your AI into the writing partner you've always wanted**
-
-</div>
-
